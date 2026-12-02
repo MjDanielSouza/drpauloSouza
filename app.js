@@ -1,643 +1,370 @@
 /* ==========================================================================
-   Dr. Paulo Guimarães — Protótipo de Canal YouTube & Estudo de Caso (2026)
-   Interactive Channel Experience, Studio A/B Modal, Search & Presentation
+   Estudo de Caso & Análise de Mercado — Dr. Paulo Guimarães no YouTube (2026)
+   Interactive Analytics, Market Benchmark, Cadence Simulator & Slide Deck
    ========================================================================== */
 
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Case Study & Channel Mockup Data
+     1. Case Study Datasets (100% grounded in the study)
      ------------------------------------------------------------------------ */
 
-  const TABS_ORDER = ['inicio', 'videos', 'shorts', 'playlists', 'referencias', 'sobre', 'decisoes'];
-
-  const EPISODES_DATA = [
+  const REELS_DATA = [
     {
-      id: 'ep-trailer',
-      featuredOnHome: false,
-      pillar: 'Emagrecimento sem mito',
-      duration: '12:40',
-      img: './assets/dr-paulo-thumb-jaleco.jpg',
-      lightOverlay: true,
-      origin: 'Posicionamento sugerido · Trailer do Canal',
-      titleA: 'Da sala de cirurgia ao PhD em Fisiologia: como a ciência trata a obesidade hoje',
-      thumbA: 'Da sala de cirurgia ao PhD em Fisiologia: obesidade com ciência',
-      titleB: 'O que um ex-cirurgião PhD em Fisiologia vê diferente no emagrecimento?',
-      thumbB: 'Cirurgia, PhD e Nutrologia: o que realmente funciona',
-      step1: 'Apresentar a trajetória clínica real (UFPR, PUC-PR, Cirurgia e Nutrologia RQE 2451) como credencial científica.',
-      step2: 'Por que tantos pacientes fazem tudo "certo" na teoria e continuam travados na prática?',
-      step3: 'Explicar a filosofia do canal: 1 vídeo longo/semana traduzindo estudos recentes em conduta médica responsável.',
-      cfm: 'CRM/RQE visíveis na tela e descrição · Zero promessa de resultado · Caráter estritamente educativo.'
-    },
-    {
-      id: 'ep-obesidade-mama',
-      featuredOnHome: true,
-      pillar: 'Estudo da semana',
-      duration: '13:45',
-      img: './assets/dr-paulo-thumb-jaleco.jpg',
-      lightOverlay: true,
-      origin: 'Base: Reel de 30,2 mil views (pico da amostra)',
-      titleA: 'Novo estudo: tratamentos da obesidade e risco de câncer de mama — o que a ciência mostra',
-      thumbA: 'Obesidade e câncer de mama: o novo estudo',
-      titleB: 'Tratar a obesidade reduz o risco de câncer de mama? Análise do novo estudo',
-      thumbB: 'Novo estudo: obesidade e câncer de mama',
-      step1: 'Desenho e achados principais do estudo recente sobre tratamentos da obesidade e incidência de câncer de mama.',
-      step2: 'O benefício vem apenas do peso na balança ou da mudança metabólica e inflamatória?',
-      step3: 'Fisiologia do tecido adiposo, inflamação crônica e como discutir prevenção com o médico assistente.',
-      cfm: 'Análise crítica de literatura médica sem prometer cura ou prevenção garantida.'
-    },
-    {
-      id: 'ep-adesao',
-      featuredOnHome: true,
-      pillar: 'Emagrecimento sem mito',
-      duration: '14:18',
-      img: './assets/dr-paulo-thumb-mesa.jpg',
-      lightOverlay: false,
-      origin: 'Base: Reel de 30,1 mil views',
-      titleA: 'Adesão ao emagrecimento: por que saber o que fazer não significa conseguir fazer',
-      thumbA: 'Saber o que fazer ≠ conseguir fazer',
-      titleB: 'Por que quase toda dieta falha depois de 3 semanas? A fisiologia da adesão',
-      thumbB: 'A fisiologia real da adesão ao emagrecimento',
-      step1: 'Dados clínicos sobre regulação neuroendócrina do apetite, adaptação metabólica e abandono de planos restritivos.',
-      step2: 'Se o problema fosse só falta de informação, quem sabe o básico já teria emagrecido?',
-      step3: 'Como substituir culpa por estratégia clínica sustentável no consultório de nutrologia.',
-      cfm: 'Linguagem empática baseada em evidências · Sem prescrição genérica individual.'
-    },
-    {
-      id: 'ep-estresse-mama',
-      featuredOnHome: true,
-      pillar: 'Estudo da semana',
-      duration: '11:52',
-      img: './assets/thumb-estudo.jpg',
-      lightOverlay: false,
-      origin: 'Base: Reel de 20,5 mil views',
-      titleA: 'Estresse crônico e câncer de mama: o que a fisiologia comprova (e o que é mito)',
-      thumbA: 'Estresse e câncer de mama: o que é real',
-      titleB: 'O estresse crônico aumenta o risco de câncer de mama? Explicação fisiológica',
-      thumbB: 'Cortisol, estresse e risco oncológico',
-      step1: 'Revisão objetiva de estudos conectando eixo HPA, cortisol sustentado e vigilância imune.',
-      step2: 'O estresse "causa" câncer diretamente ou altera o terreno biológico de vulnerabilidade?',
-      step3: 'Separar alarmismo de fisiologia real, com pilares práticos de sono, carga alostática e acompanhamento.',
-      cfm: 'Sem sensacionalismo na miniatura · Clareza científica alinhada ao YouTube Saúde.'
-    },
-    {
-      id: 'ep-canetas-massa',
-      featuredOnHome: true,
-      pillar: 'Longevidade e performance',
-      duration: '15:10',
-      img: './assets/thumb-longevidade.jpg',
-      lightOverlay: false,
-      origin: 'Base: Pilar Emagrecimento sem mito + Longevidade',
-      titleA: 'Canetas emagrecedoras, massa magra e gordura abdominal: como proteger o músculo',
-      thumbA: 'Canetas e massa magra: o que vigiar',
-      titleB: 'Como emagrecer preservando massa muscular? Proteína, força e fisiologia',
-      thumbB: 'Emagrecer sem perder músculo',
-      step1: 'O que estudos de composição corporal mostram sobre perda de massa magra durante déficits intensos.',
-      step2: 'Perder peso rápido perdendo músculo melhora ou piora sua longevidade metabólica?',
-      step3: 'Tripé clínico: aporte proteico adequado, treino resistido e acompanhamento médico (sem citar marcas).',
-      cfm: 'Resolução CFM 2.336/2023: discussão fisiológica sem endossar marcas de medicamentos ou suplementos.'
-    },
-    {
-      id: 'ep-bariatrica',
-      featuredOnHome: false,
-      pillar: 'Emagrecimento sem mito',
-      duration: '13:20',
-      img: './assets/dr-paulo-thumb-jaleco.jpg',
-      lightOverlay: true,
-      origin: 'Base: Reel de 12,5 mil views · Passado cirúrgico',
-      titleA: 'Cirurgia bariátrica em 2026: a visão clínica de um médico que já operou',
-      thumbA: 'Cirurgia bariátrica: a visão de quem já operou',
-      titleB: 'Quando a bariátrica faz sentido — e quando o tratamento clínico é melhor?',
-      thumbB: 'Bariátrica vs. tratamento clínico',
-      step1: 'Comparativo de desfechos de longo prazo entre cirurgia bariátrica e terapias clínicas atuais.',
-      step2: 'As novas opções clínicas aposentaram a cirurgia ou cada caso exige indicação precisa?',
-      step3: 'Posicionamento único do Dr. Paulo: autoridade cirúrgica somada à prática moderna em nutrologia.',
-      cfm: 'Decisão terapêutica sempre individualizada em consulta · Sem viés comercial.'
-    },
-    {
-      id: 'ep-longevidade-s01',
-      featuredOnHome: false,
-      pillar: 'Longevidade e performance',
-      duration: '16:05',
-      img: './assets/thumb-longevidade.jpg',
-      lightOverlay: false,
-      origin: 'Alinhado a Peter Attia MD & FoundMyFitness',
-      titleA: 'Temporada Longevidade (Ep. 1): os 4 marcadores fisiológicos que preveem autonomia',
-      thumbA: 'Longevidade: os 4 marcadores que importam',
-      titleB: 'Healthspan na prática: o que a fisiologia do exercício prioriza após os 40',
-      thumbB: 'Healthspan após os 40: fisiologia pura',
-      step1: 'Conceito de healthspan (anos com autonomia) e evidências de VO2 máx., força e massa muscular.',
-      step2: 'Por que exames de rotina "normais" nem sempre significam envelhecimento saudável?',
-      step3: 'Abertura de série em temporadas pensada para consumo na TV e maratonas de playlist.',
-      cfm: 'Conteúdo educativo sobre marcadores de saúde sem prescrição de protocolos fechados.'
-    },
-    {
-      id: 'ep-casos-bastidores',
-      featuredOnHome: false,
-      pillar: 'Casos e bastidores',
-      duration: '10:35',
-      img: './assets/dr-paulo-thumb-mesa.jpg',
-      lightOverlay: false,
-      origin: 'Base: Reels de histórias e hábitos (11,4k–20,4k)',
-      titleA: 'Bastidores do consultório: o que destravou um caso real de platô metabólico',
-      thumbA: 'Bastidores clínicos: destravando o platô',
-      titleB: 'Caso clínico (anonimizado): por que comer menos não funcionou para este paciente',
-      thumbB: 'Caso clínico: quando comer menos trava',
-      step1: 'Apresentação didática de um padrão clínico recorrente (anonimizado, estilo Barbell Medicine).',
-      step2: 'O que estava oculto no sono, na composição corporal e na adesão semanal?',
-      step3: 'Raciocínio médico passo a passo demonstrando o valor da avaliação nutrológica individual.',
-      cfm: 'Consentimento formal e sigilo absoluto do paciente · Sem promessa de resultado replicável.'
-    },
-    {
-      id: 'ep-podcast-fase2',
-      featuredOnHome: false,
-      pillar: 'Entrevistas (Fase 2)',
-      duration: '48:20',
-      img: './assets/thumb-podcast.jpg',
-      lightOverlay: false,
-      origin: 'Fase 2 · Modelo Vida Potencial (~161k views/vídeo)',
-      titleA: 'Podcast Fase 2 · Oncologia, obesidade e exercício: conversa longa de 45 minutos',
-      thumbA: 'Fase 2 · Entrevistas longas para TV',
-      titleB: 'Conversa aberta com especialista: prevenção metabólica na prática clínica',
-      thumbB: 'Podcast Médico · 45 min de ciência aplicada',
-      step1: 'Formato previsto para a Fase 2 após consolidar o ritmo semanal da Fase 1.',
-      step2: 'Conversas de 40 a 60 minutos pensadas para quem assiste ao YouTube na TV da sala.',
-      step3: 'Cada episódio longo gera 2 a 3 Shorts cirúrgicos de divulgação (modelo Arthur Brooks / FoundMyFitness).',
-      cfm: 'Curadoria de convidados médicos/pesquisadores qualificados · Independência editorial total.'
-    }
-  ];
-
-  const SHORTS_DATA = [
-    {
-      season: 'T01 · E01',
-      hook: 'Saber o que comer não basta — entenda em 45s',
-      title: 'Corte do Episódio: a fisiologia da adesão ao emagrecimento',
-      meta: 'Base IG: 30,1 mil views · Divulgação do longo',
-      img: './assets/dr-paulo-consultorio.jpg',
-      linkedEp: 'ep-adesao'
-    },
-    {
-      season: 'T01 · E02',
-      hook: 'O estudo novo que todo médico está comentando',
-      title: 'Obesidade e câncer de mama: 1 dado que muda a conversa',
-      meta: 'Base IG: 30,2 mil views · Estudo da semana',
-      img: './assets/dr-paulo-jaleco.jpg',
-      linkedEp: 'ep-obesidade-mama'
-    },
-    {
-      season: 'T01 · E03',
-      hook: 'O que eu realmente faço na minha rotina (sem radicalismo)',
-      title: 'Hábitos do próprio médico: proteína, treino e constância',
-      meta: 'Base IG: 11,4 mil views · Bastidores reais',
-      img: './assets/thumb-longevidade.jpg',
-      linkedEp: 'ep-longevidade-s01'
-    },
-    {
-      season: 'T01 · E04',
-      hook: 'A virada silenciosa de uma paciente no consultório',
-      title: 'História clínica (com consentimento e sigilo CFM)',
-      meta: 'Base IG: 20,4 mil views · Conexão humana',
-      img: './assets/thumb-emagrecimento.jpg',
-      linkedEp: 'ep-casos-bastidores'
-    },
-    {
-      season: 'T01 · E05',
-      hook: 'Como um ex-cirurgião enxerga a bariátrica hoje',
-      title: 'Cirurgia bariátrica vs. tratamento clínico em 50s',
-      meta: 'Base IG: 12,5 mil views · Autoridade única',
-      img: './assets/dr-paulo-consultorio.jpg',
-      linkedEp: 'ep-bariatrica'
-    }
-  ];
-
-  const REELS_DIAG = [
-    {
-      id: 'r-obesidade',
-      name: 'Estudo novo: tratamentos da obesidade e câncer de mama',
+      id: 'obesidade-cancer',
+      label: 'Estudo novo sobre tratamentos da obesidade e câncer de mama',
+      tag: 'Ciência recente · Maior pico',
       views: 30.2,
-      label: '30,2 mil',
-      kind: 'science',
+      viewsLabel: '30,2 mil',
+      type: 'high',
+      group: 'top',
       ratio: '9,4× acima da mediana (3,2 mil)',
-      s1: 'Resumo claro do estudo recente ligando tratamento da obesidade e desfechos em câncer de mama.',
-      s2: 'Tratar obesidade muda apenas a estética ou altera o risco oncológico real?',
-      s3: 'Fisiologia do tecido adiposo e implicações práticas no consultório.'
+      epTitle: 'Novo estudo: tratamentos da obesidade e risco de câncer de mama',
+      step1: 'Apresentar o desenho e o achado central do estudo recente em linguagem acessível, sem jargão hermético.',
+      step2: 'Tratar a obesidade muda apenas o peso na balança ou reduz risco oncológico real?',
+      step3: 'Explicação fisiológica (tecido adiposo, inflamação e eixo hormonal) e o que discutir com o médico.',
+      note: '<strong>Leitura de mercado:</strong> ciência recente aplicada a um tema de alto interesse puxa o maior pico de alcance orgânico do perfil.'
     },
     {
-      id: 'r-adesao',
-      name: 'Adesão ao emagrecimento: saber o que fazer ≠ conseguir fazer',
+      id: 'adesao',
+      label: 'Adesão ao emagrecimento: saber o que fazer ≠ conseguir fazer',
+      tag: 'Comportamento + Clínica',
       views: 30.1,
-      label: '30,1 mil',
-      kind: 'science',
+      viewsLabel: '30,1 mil',
+      type: 'high',
+      group: 'top',
       ratio: '9,4× acima da mediana (3,2 mil)',
-      s1: 'Evidências de neurobiologia do apetite e adaptação metabólica.',
-      s2: 'Se quase todo mundo sabe o básico, por que a maioria desiste?',
-      s3: 'Trocar culpa por plano clínico sustentável — pilar Emagrecimento sem mito.'
+      epTitle: 'Por que saber exatamente o que fazer não basta para emagrecer',
+      step1: 'Evidências sobre regulação de apetite, adaptação metabólica e falha de dietas restritivas.',
+      step2: 'Se quase todo mundo sabe o básico, por que a maioria abandona o plano nas primeiras semanas?',
+      step3: 'Diferença entre força de vontade e fisiologia da adesão no tratamento clínico da obesidade.',
+      note: '<strong>Leitura de mercado:</strong> valida diretamente o pilar "Emagrecimento sem mito" com altíssima identificação do público.'
     },
     {
-      id: 'r-estresse',
-      name: 'Estresse e câncer de mama',
+      id: 'estresse-cancer',
+      label: 'Estresse e câncer de mama',
+      tag: 'Ciência + Prevenção',
       views: 20.5,
-      label: '20,5 mil',
-      kind: 'science',
+      viewsLabel: '20,5 mil',
+      type: 'high',
+      group: 'top',
       ratio: '6,4× acima da mediana (3,2 mil)',
-      s1: 'Literatura sobre eixo HPA, cortisol sustentado e resposta imune.',
-      s2: 'O estresse causa câncer ou enfraquece a vigilância biológica?',
-      s3: 'Esclarecimento sem alarmismo + condutas de sono e estilo de vida.'
+      epTitle: 'Estresse crônico e câncer de mama: o que a fisiologia comprova',
+      step1: 'Literatura recente ligando eixo HPA, cortisol sustentado e vigilância imunológica.',
+      step2: 'O estresse "causa" câncer diretamente ou cria um ambiente biológico mais vulnerável?',
+      step3: 'Separar alarmismo de mecanismo fisiológico real, com condutas práticas de sono e manejo.',
+      note: '<strong>Leitura de mercado:</strong> confirma forte demanda por conexões claras entre estilo de vida, fisiologia e prevenção.'
     },
     {
-      id: 'r-pacientes',
-      name: 'Histórias de pacientes (com sigilo) e hábitos do médico',
+      id: 'historias',
+      label: 'Histórias de pacientes',
+      tag: 'Humanização clínica (sigilo CFM)',
       views: 20.4,
-      label: '11,4k a 20,4k',
-      kind: 'human',
-      ratio: '3,6× a 6,4× acima da mediana',
-      s1: 'Histórias reais humanizam a medicina quando respeitam consentimento e sigilo CFM.',
-      s2: 'Como o médico aplica na própria vida o que ensina no consultório?',
-      s3: 'Formato direto para Shorts e vlogs curtos (Pilar Casos e bastidores).'
+      viewsLabel: '20,4 mil',
+      type: 'story',
+      group: 'top',
+      ratio: '6,4× acima da mediana (3,2 mil)',
+      epTitle: 'Bastidores clínicos: o ponto de virada em uma jornada real (com consentimento)',
+      step1: 'Contextualizar o desafio inicial preservando sigilo e consentimento (Resolução CFM 2.336/2023).',
+      step2: 'O que destravou a evolução clínica quando tentativas anteriores haviam falhado?',
+      step3: 'Mostrar o raciocínio médico passo a passo, aproximando o espectador do consultório.',
+      note: '<strong>Leitura de mercado:</strong> alimenta o pilar "Casos e bastidores clínicos" em Shorts e vlogs curtos.'
     },
     {
-      id: 'r-bariatrica',
-      name: 'Cirurgia bariátrica',
+      id: 'bariatrica',
+      label: 'Cirurgia bariátrica',
+      tag: 'Passado cirúrgico',
       views: 12.5,
-      label: '12,5 mil',
-      kind: 'science',
-      ratio: '3,9× acima da mediana',
-      s1: 'Comparativo baseado em evidências entre abordagem cirúrgica e clínica.',
-      s2: 'Quando operar e quando tratar clinicamente com nutrologia?',
-      s3: 'Reforça o posicionamento único de quem operou e hoje trata obesidade com ciência.'
+      viewsLabel: '12,5 mil',
+      type: 'high',
+      group: 'top',
+      ratio: '3,9× acima da mediana (3,2 mil)',
+      epTitle: 'A visão de quem já operou: quando a bariátrica faz sentido em 2026',
+      step1: 'Comparativo baseado em evidências entre cirurgia bariátrica e terapias clínicas atuais.',
+      step2: 'As novas canetas substituem a cirurgia ou cada abordagem tem indicação precisa?',
+      step3: 'Autoridade rara do Dr. Paulo: quem veio da cirurgia e hoje trata obesidade com ciência fala sem viés.',
+      note: '<strong>Leitura de mercado:</strong> sustenta exatamente o posicionamento proposto para o canal.'
     },
     {
-      id: 'r-media',
-      name: 'Média / Mediana dos 25 Reels analisados',
+      id: 'habitos',
+      label: 'Exemplo dos hábitos do próprio médico',
+      tag: 'Rotina real & Consistência',
+      views: 11.4,
+      viewsLabel: '11,4 mil',
+      type: 'story',
+      group: 'top',
+      ratio: '3,6× acima da mediana (3,2 mil)',
+      epTitle: 'Como um médico PhD em Fisiologia organiza treino, alimentação e longevidade',
+      step1: 'Princípios fisiológicos que norteiam escolhas cotidianas (massa magra, proteína, sono).',
+      step2: 'O que um especialista realmente pratica na rotina — e o que ele dispensa?',
+      step3: 'Exemplo real sem radicalismo constrói confiança antes mesmo da primeira consulta.',
+      note: '<strong>Leitura de mercado:</strong> ótimo combustível para Shorts recorrentes com baixo custo de produção.'
+    },
+    {
+      id: 'media',
+      label: 'Média geral dos 25 Reels analisados',
+      tag: 'Referência da amostra',
       views: 6.9,
-      label: '6,9k / 3,2k',
-      kind: 'ref',
-      ratio: 'Mediana = 5% dos 60,2 mil seguidores',
-      s1: 'A média (6,9k) é mais que o dobro da mediana (3,2k) graças aos temas científicos.',
-      s2: 'Como migrar esse público para vídeos longos de 10–15 minutos?',
-      s3: '1 carrossel de estudo no Instagram + Shorts levando direto ao episódio da semana.'
+      viewsLabel: '6,9 mil',
+      type: 'ref',
+      group: 'contrast',
+      ratio: 'Mais que o dobro da mediana (3,2 mil)',
+      epTitle: 'Distribuição dos 25 Reels analisados',
+      step1: 'A média (6,9 mil) é puxada para cima pelos vídeos de ciência recente e histórias humanas.',
+      step2: 'O que acontece ao focar 100% da grade do YouTube nos temas acima da média?',
+      step3: 'O canal já estreia com piso temático validado pela audiência atual.',
+      note: '<strong>Leitura de mercado:</strong> usar os dados do Instagram reduz drasticamente o risco de testar temas no escuro.'
     },
     {
-      id: 'r-motivacional',
-      name: 'Frases motivacionais em texto sobre o vídeo, sem tema médico',
+      id: 'mediana',
+      label: 'Mediana dos 25 Reels analisados (~5% dos seguidores)',
+      tag: 'Linha de base orgânica',
+      views: 3.2,
+      viewsLabel: '3,2 mil',
+      type: 'ref',
+      group: 'contrast',
+      ratio: '5% da base de 60,2 mil seguidores',
+      epTitle: 'Ponte entre o Instagram e o YouTube',
+      step1: 'Metade dos Reels fica acima de 3,2 mil visualizações e metade abaixo.',
+      step2: 'Como converter parte dessa audiência para episódios de 10 a 15 minutos?',
+      step3: '1 carrossel de estudo no Instagram + 1–2 Shorts semanais apontando para o vídeo longo.',
+      note: '<strong>Leitura de mercado:</strong> o Instagram atua como acelerador inicial de audiência qualificada no Ano 1.'
+    },
+    {
+      id: 'motivacional',
+      label: 'Frases motivacionais em texto sobre o vídeo, sem tema médico',
+      tag: 'O que menos funcionou',
       views: 0.567,
-      label: '242 a 567',
-      kind: 'low',
-      ratio: 'O que menos funcionou (53× a 125× abaixo do pico)',
-      s1: 'Conteúdo genérico sem âncora médica perde tração imediatamente.',
-      s2: 'O que cortar do YouTube desde o dia 1?',
-      s3: 'Zero vídeos motivacionais soltos: toda pauta nasce de estudo, fisiologia ou prática clínica.'
+      viewsLabel: '242 a 567',
+      type: 'low',
+      group: 'contrast',
+      ratio: '53× a 125× abaixo do pico científico',
+      epTitle: 'O que eliminar da estratégia no YouTube',
+      step1: 'Posts motivacionais genéricos sem tema médico despencam para 242–567 views.',
+      step2: 'Por que a audiência ignora? Porque segue o Dr. Paulo pela autoridade médica.',
+      step3: 'Regra de ouro: todo vídeo (longo ou Short) precisa ter âncora científica ou clínica clara.',
+      note: '<strong>Leitura de mercado:</strong> cortar conteúdo genérico mantém o posicionamento médico forte e atrai pacientes ideais.'
     }
   ];
 
-  const PLAYLISTS_DATA = [
-    {
-      title: 'Estudo da semana',
-      count: 'Longo 10–15 min + Short',
-      phase: 'Fase 1',
-      desc: 'Ciência recente explicada em linguagem simples, traduzida em conduta clínica.',
-      base: 'Base: Reels de estudos (até 30,2 mil views)',
-      img: './assets/thumb-estudo.jpg'
-    },
-    {
-      title: 'Emagrecimento sem mito',
-      count: 'Longo explicativo',
-      phase: 'Fase 1',
-      desc: 'Adesão, canetas e preservação de massa magra, gordura abdominal e bariátrica.',
-      base: 'Base: Reel de adesão (30,1 mil views)',
-      img: './assets/thumb-emagrecimento.jpg'
-    },
-    {
-      title: 'Longevidade e performance',
-      count: 'Série em temporadas',
-      phase: 'Fase 1',
-      desc: 'Healthspan, fisiologia do exercício, sono e prevenção metabólica em episódios seriados.',
-      base: 'Base: Alinha com Peter Attia e FoundMyFitness',
-      img: './assets/thumb-longevidade.jpg'
-    },
-    {
-      title: 'Casos e bastidores clínicos',
-      count: 'Shorts e vlog curto',
-      phase: 'Fase 1',
-      desc: 'Rotina real do médico e aprendizados clínicos com sigilo e consentimento CFM.',
-      base: 'Base: Histórias e hábitos (11,4k a 20,4k)',
-      img: './assets/hero-studio.jpg'
-    },
-    {
-      title: 'Entrevistas (Fase 2)',
-      count: 'Podcast 40–60 min',
-      phase: 'Fase 2',
-      desc: 'Conversas longas voltadas à TV com médicos e cientistas + Shorts de divulgação.',
-      base: 'Base: Modelo Vida Potencial (~161k views/vídeo)',
-      img: './assets/thumb-podcast.jpg'
-    }
+  const BENCHMARK_CHANNELS = [
+    { name: 'Dr. Marco Túlio Cavalcanti', region: 'BR', subsNum: 1180000, subsLabel: '1,18 mi', why: 'Médico brasileiro com alto retorno por vídeo (~131 mil views em média); mistura Shorts e longos.', url: 'https://www.youtube.com/@drmarcotuliocavalcanti' },
+    { name: 'Planeta Intestino', region: 'BR', subsNum: 7330000, subsLabel: '7,33 mi', why: 'Domínio de um único tema no Brasil.', url: 'https://www.youtube.com/@planeta_intestino' },
+    { name: 'FoundMyFitness', region: 'EN', subsNum: 710000, subsLabel: '710 mil', why: 'PhD, ciência e longevidade; Shorts divulgam os episódios longos.', url: 'https://www.youtube.com/@FoundMyFitness' },
+    { name: 'Peter Attia MD', region: 'EN', subsNum: 1040000, subsLabel: '1,04 mi', why: 'Healthspan e longevidade em vídeos longos (~30 min).', url: 'https://www.youtube.com/c/peterattiamd' },
+    { name: 'Vida Potencial', region: 'ES', subsNum: 1250000, subsLabel: '1,25 mi', why: '152 vídeos, entrevistas longas, ~161 mil views por vídeo.', url: 'https://www.youtube.com/@VidaPotencial' },
+    { name: 'Dr. Hernández', region: 'ES', subsNum: 931000, subsLabel: '931 mil', why: 'Modelo Shorts em primeiro lugar (37 de 48 uploads recentes).', url: 'https://www.youtube.com/@dr.ahernandez' },
+    { name: "The Doctor's Kitchen", region: 'EN', subsNum: 813000, subsLabel: '813 mil', why: 'Médico que traduz nutrição em prática.', url: 'https://www.youtube.com/@doctors_kitchen' },
+    { name: 'Barbell Medicine', region: 'EN', subsNum: 76000, subsLabel: '76 mil', why: 'Evidência e fisiologia do exercício, próximo do PhD dele.', url: 'https://www.youtube.com/@BarbellMedicine' }
   ];
 
-  const CADENCE_DATA = {
-    weekly: {
-      steps: [
-        { k: 'Episódio Principal', t: '1 Vídeo Longo', d: '10–15 min (Estudo da semana ou Emagrecimento sem mito).' },
-        { k: 'Descoberta', t: '1 a 2 Shorts', d: 'Recorte forte do longo ou bastidores clínicos (Temporadas).' },
-        { k: 'Ponte Instagram', t: '1 Carrossel', d: 'Resumo visual do estudo no @drpaulosfguimaraes.' },
-        { k: 'Studio 2026', t: 'Teste A/B', d: 'Validar 2 títulos e 2 miniaturas desde o 1º vídeo.' }
-      ],
-      metrics: [
-        ['52', 'Vídeos longos / ano'],
-        ['78–104', 'Shorts / ano'],
-        ['52', 'Carrosséis IG / ano']
-      ],
-      note: 'Ritmo recomendado: constrói um acervo sólido de autoridade em 12 meses e acelera o aprendizado do canal, mantendo foco em captação de pacientes.'
+  const YT_2026 = {
+    engines: {
+      kicker: '01 · Algoritmo & Distribuição',
+      title: 'Shorts e longos operam em motores separados',
+      body: 'Um Short com desempenho fraco não prejudica o próximo vídeo longo. Uma análise da AIR com 18 mil canais sugere manter entre 25% e 40% de Shorts nos uploads totais para combinar descoberta rápida e construção de autoridade.',
+      visual: `
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.73rem;color:var(--text-secondary);">
+          <span>Análise AIR (18 mil canais)</span>
+          <strong>25% a 40% Shorts</strong>
+        </div>
+        <div class="ratio-bar">
+          <div class="ratio-long">Longos · 60%–75%</div>
+          <div class="ratio-short">Shorts · 25%–40%</div>
+        </div>
+      `,
+      takeaway: '<strong>Aplicação na proposta:</strong> 1 longo por semana + 1 a 2 Shorts (recortes do episódio ou bastidores), sem receio de prejudicar o alcance dos longos.'
     },
-    biweekly: {
-      steps: [
-        { k: 'A cada 14 dias', t: '1 Vídeo Longo', d: '10–15 min com curadoria rigorosa e gravação em lote.' },
-        { k: 'Toda semana', t: '1 Short', d: 'Mantém frequência semanal constante no motor de Shorts.' },
-        { k: 'A cada 14 dias', t: '1 Carrossel', d: 'Publicação sincronizada com a estreia do vídeo longo.' },
-        { k: 'Studio 2026', t: 'Teste A/B', d: 'Iteração quinzenal de títulos e miniaturas.' }
-      ],
-      metrics: [
-        ['26', 'Vídeos longos / ano'],
-        ['52', 'Shorts / ano'],
-        ['26', 'Carrosséis IG / ano']
-      ],
-      note: 'Alternativa caso a agenda clínica esteja mais cheia no começo — melhor sustentar consistência quinzenal do que falhar no ritmo semanal.'
+    madeon: {
+      kicker: '02 · Made on YouTube (set. 2026)',
+      title: 'Novos recursos nativos favorecem séries médicas semanais',
+      body: 'As atualizações anunciadas em setembro de 2026 reduzem o esforço de produção e trazem ferramentas diretas de otimização e proteção para médicos:',
+      visual: `
+        <ul style="margin:0;padding-left:18px;display:grid;gap:7px;font-size:0.86rem;color:var(--text-secondary);">
+          <li><strong>Edição assistida por IA:</strong> acelera cortes limpos e adaptação de trechos para Shorts.</li>
+          <li><strong>Testes A/B no YouTube Studio:</strong> valida títulos e miniaturas com dados reais desde o 1º episódio.</li>
+          <li><strong>Proteção de imagem e voz:</strong> defesa adicional contra uso indevido da imagem do médico.</li>
+          <li><strong>Shorts em temporadas e episódios:</strong> organiza séries semanais de forma estruturada.</li>
+        </ul>
+      `,
+      takeaway: '<strong>Aplicação na proposta:</strong> ativar Testes A/B no Studio desde o lançamento e estruturar séries em temporadas.'
+    },
+    tvpodcast: {
+      kicker: '03 · Hábito de Consumo',
+      title: 'Podcast e TV: conversas longas em ascensão',
+      body: 'O consumo do YouTube migra fortemente para a TV da sala e para conversas longas. Entrevistas estruturadas e aprofundamentos clínicos são os formatos que mais crescem.',
+      visual: `
+        <div class="stat-pair">
+          <div class="mini-stat"><span>Fase 1 · Longo semanal</span><strong>10 a 15 min</strong></div>
+          <div class="mini-stat"><span>Fase 2 · Podcast / Entrevistas</span><strong>40 a 60 min</strong></div>
+        </div>
+      `,
+      takeaway: '<strong>Aplicação na proposta:</strong> consolidar o ritmo de 10–15 min na Fase 1 e evoluir para entrevistas longas (modelo Vida Potencial) na Fase 2.'
+    },
+    trust: {
+      kicker: '04 · Credibilidade em Saúde',
+      title: 'Programa de Fontes de Saúde & vantagem do CRM real',
+      body: 'Canais de saúde no Brasil podem se candidatar como fonte nos recursos oficiais de saúde do YouTube. Em setembro de 2026, o governo notificou o YouTube sobre perfis que simulam médicos com IA — ampliando a vantagem competitiva de um médico real com CRM, RQE e PhD.',
+      visual: `
+        <div class="stat-pair">
+          <div class="mini-stat"><span>YouTube Saúde Brasil</span><strong>Candidatura no Dia 1</strong></div>
+          <div class="mini-stat"><span>Notificação set. 2026</span><strong>CRM real = diferencial</strong></div>
+        </div>
+      `,
+      takeaway: '<strong>Aplicação na proposta:</strong> candidatar o canal ao programa de Fontes de Saúde desde o início e destacar credenciais verificáveis.'
+    },
+    monetization: {
+      kicker: '05 · Modelo de Retorno (Ano 1)',
+      title: 'Monetização por anúncios ficou mais exigente para canais novos',
+      body: 'A regra de monetização subiu para 8.000 horas de exibição ou 20 milhões de views em Shorts (mantendo 1.000 inscritos). Isso reforça a decisão estratégica de não depender de AdSense no primeiro ano.',
+      visual: `
+        <div class="stat-pair">
+          <div class="mini-stat"><span>Nova barra · Horas exibidas</span><strong class="tabular-nums">8.000 horas</strong></div>
+          <div class="mini-stat"><span>Nova barra · Shorts (+1.000 insc.)</span><strong class="tabular-nums">20 milhões</strong></div>
+        </div>
+      `,
+      takeaway: '<strong>Aplicação na proposta:</strong> medir sucesso nos primeiros 12 meses por autoridade clínica e captação de pacientes.'
     }
   };
 
-  const BENCHMARK_DATA = [
-    { name: 'Dr. Marco Túlio Cavalcanti', region: 'BR', subs: 1180000, label: '1,18 mi', why: 'Médico brasileiro com alto retorno por vídeo (~131 mil views em média); mistura Shorts e longos.', url: 'https://www.youtube.com/@drmarcotuliocavalcanti' },
-    { name: 'Planeta Intestino', region: 'BR', subs: 7330000, label: '7,33 mi', why: 'Domínio de um único tema no Brasil.', url: 'https://www.youtube.com/@planeta_intestino' },
-    { name: 'FoundMyFitness', region: 'EN', subs: 710000, label: '710 mil', why: 'PhD, ciência e longevidade; Shorts divulgam os episódios longos.', url: 'https://www.youtube.com/@FoundMyFitness' },
-    { name: 'Peter Attia MD', region: 'EN', subs: 1040000, label: '1,04 mi', why: 'Healthspan e longevidade em vídeos longos (~30 min).', url: 'https://www.youtube.com/c/peterattiamd' },
-    { name: 'Vida Potencial', region: 'ES', subs: 1250000, label: '1,25 mi', why: '152 vídeos, entrevistas longas, ~161 mil views por vídeo.', url: 'https://www.youtube.com/@VidaPotencial' },
-    { name: 'Dr. Hernández', region: 'ES', subs: 931000, label: '931 mil', why: 'Modelo Shorts em primeiro lugar (37 de 48 uploads recentes).', url: 'https://www.youtube.com/@dr.ahernandez' },
-    { name: "The Doctor's Kitchen", region: 'EN', subs: 813000, label: '813 mil', why: 'Médico que traduz nutrição em prática.', url: 'https://www.youtube.com/@doctors_kitchen' },
-    { name: 'Barbell Medicine', region: 'EN', subs: 76000, label: '76 mil', why: 'Evidência e fisiologia do exercício, próximo do PhD dele.', url: 'https://www.youtube.com/@BarbellMedicine' }
+  const PILLARS = [
+    {
+      id: 'estudo',
+      tag: 'Pilar 01 · Fase 1',
+      title: 'Estudo da semana',
+      format: 'Longo de 10 a 15 min + Short',
+      base: 'Base: Reels de estudos (até 30,2 mil views)',
+      desc: 'Traduz um estudo científico recente em linguagem clara, explicando método, limitações e o que muda na prática clínica.',
+      example: 'Ex.: "Novo estudo sobre tratamentos da obesidade e câncer de mama: o que a fisiologia explica"'
+    },
+    {
+      id: 'emagrecimento',
+      tag: 'Pilar 02 · Fase 1',
+      title: 'Emagrecimento sem mito',
+      format: 'Longo explicativo (adesão, canetas e massa magra, gordura abdominal)',
+      base: 'Base: Adesão (30,1 mil views)',
+      desc: 'Aborda os temas mais buscados sobre obesidade com rigor científico — adesão, preservação muscular com canetas, gordura visceral e bariátrica.',
+      example: 'Ex.: "Adesão ao emagrecimento: por que saber o que fazer não significa conseguir fazer"'
+    },
+    {
+      id: 'longevidade',
+      tag: 'Pilar 03 · Fase 1',
+      title: 'Longevidade e performance',
+      format: 'Série em temporadas',
+      base: 'Base: Alinha com Peter Attia e FoundMyFitness',
+      desc: 'Conteúdo seriado em temporadas (aproveitando o novo recurso de temporadas/episódios) focado em healthspan, exercício e metabolismo.',
+      example: 'Ex.: "Temporada 1 · Pilares fisiológicos da longevidade e preservação de massa magra"'
+    },
+    {
+      id: 'casos',
+      tag: 'Pilar 04 · Fase 1',
+      title: 'Casos e bastidores clínicos',
+      format: 'Shorts e vlog curto',
+      base: 'Base: Histórias de pacientes e hábitos (11,4k a 20,4k)',
+      desc: 'Humanização com ética CFM: rotina do médico, hábitos reais e aprendizados clínicos (sempre com consentimento e sigilo).',
+      example: 'Ex.: "Bastidores do consultório e hábitos diários de um médico PhD em Fisiologia"'
+    },
+    {
+      id: 'entrevistas',
+      tag: 'Pilar 05 · Fase 2',
+      title: 'Entrevistas (Fase 2)',
+      format: 'Podcast de 40 a 60 min',
+      base: 'Base: Modelo Vida Potencial (~161 mil views/vídeo)',
+      desc: 'Conversas aprofundadas com médicos e pesquisadores após consolidar a rotina semanal da Fase 1, pensadas para TV e cortes em Shorts.',
+      example: 'Ex.: "Conversa de 50 min sobre metabolismo e prevenção + 1–2 Shorts de divulgação"'
+    }
   ];
 
-  const DECISIONS_DATA = [
-    { id: 'd1', text: 'Confirmar o posicionamento e o nome do canal', ph: 'Ex.: Dr. Paulo Guimarães · Ciência, Emagrecimento e Longevidade' },
-    { id: 'd2', text: 'Escolher o ritmo: 1 longo por semana ou quinzenal', ph: 'Ex.: 1 longo/semana + 1–2 Shorts (início em...)' },
-    { id: 'd3', text: 'Definir quem edita e quem cuida de miniaturas e títulos', ph: 'Ex.: Editor responsável + aprovação médica de título/thumb...' },
-    { id: 'd4', text: 'Listar os 10 primeiros temas, partindo dos Reels que mais funcionaram', ph: 'Ex.: Obesidade e câncer de mama, adesão, estresse, bariátrica...' },
-    { id: 'd5', text: 'Candidatar o canal ao programa de fontes de saúde do YouTube', ph: 'Ex.: Preparar CRM, RQE 2451 e site oficial verificado...' },
-    { id: 'd6', text: 'Validar com os 3 canais brasileiros os vídeos de melhor desempenho (benchmark detalhado)', ph: 'Ex.: Analisar top vídeos de Marco Túlio, Planeta Intestino + 3º BR...' }
+  const CADENCE = {
+    weekly: {
+      flow: [
+        { k: 'Principal', t: '1 Vídeo Longo', d: '10–15 min (Estudo da semana ou Emagrecimento sem mito).' },
+        { k: 'Descoberta', t: '1 a 2 Shorts', d: 'Corte forte do episódio longo ou bastidores clínicos.' },
+        { k: 'Instagram', t: '1 Carrossel de Estudo', d: 'Resumo no @drpaulosfguimaraes puxando audiência para o YouTube.' },
+        { k: 'Otimização', t: 'Teste A/B + Saúde', d: 'Testar títulos/miniaturas no Studio e candidatar a Fontes de Saúde.' }
+      ],
+      proj: [['52', 'Vídeos longos / ano'], ['78–104', 'Shorts / ano'], ['52', 'Carrosséis IG / ano']],
+      note: 'Ritmo inicial recomendado: cria um acervo expressivo de autoridade em 12 meses e acelera o aprendizado nos testes A/B.'
+    },
+    biweekly: {
+      flow: [
+        { k: 'A cada 14 dias', t: '1 Vídeo Longo', d: '10–15 min com gravação em lote para preservar agenda clínica.' },
+        { k: 'Semanal', t: '1 Short', d: 'Mantém constância semanal no motor separado de Shorts.' },
+        { k: 'A cada 14 dias', t: '1 Carrossel de Estudo', d: 'Sincronizado com a estreia de cada vídeo longo no Instagram.' },
+        { k: 'Otimização', t: 'Teste A/B + Saúde', d: 'Iteração quinzenal de títulos/miniaturas no YouTube Studio.' }
+      ],
+      proj: [['26', 'Vídeos longos / ano'], ['52', 'Shorts / ano'], ['26', 'Carrosséis IG / ano']],
+      note: 'Alternativa sustentável caso a agenda médica exija menos volume no início — consistência real supera picos esporádicos.'
+    }
+  };
+
+  const DECISIONS = [
+    { id: 'dec-1', text: 'Confirmar o posicionamento e o nome do canal', ph: 'Ex.: Dr. Paulo Guimarães · Ciência, Emagrecimento e Longevidade' },
+    { id: 'dec-2', text: 'Escolher o ritmo: 1 longo por semana ou quinzenal', ph: 'Ex.: Semanal (1 longo + 1–2 Shorts) a partir de...' },
+    { id: 'dec-3', text: 'Definir quem edita e quem cuida de miniaturas e títulos', ph: 'Ex.: Responsável pela edição, thumbnails e testes A/B...' },
+    { id: 'dec-4', text: 'Listar os 10 primeiros temas, partindo dos Reels que mais funcionaram', ph: 'Ex.: Obesidade e câncer de mama, adesão, estresse, bariátrica...' },
+    { id: 'dec-5', text: 'Candidatar o canal ao programa de fontes de saúde do YouTube', ph: 'Ex.: Documentação CRM/RQE e site oficial...' },
+    { id: 'dec-6', text: 'Validar com os 3 canais brasileiros os vídeos de melhor desempenho (benchmark detalhado)', ph: 'Ex.: Top vídeos de Dr. Marco Túlio, Planeta Intestino + 3º BR...' }
   ];
 
   /* ------------------------------------------------------------------------
-     2. Tab Navigation, Rail Sync & Presentation Mode
+     2. Reels Chart & Translator
      ------------------------------------------------------------------------ */
 
-  let activeTab = 'inicio';
-  let isPresentationMode = false;
+  let reelFilter = 'all';
+  let selectedReel = REELS_DATA[0].id;
 
-  function switchTab(tabId) {
-    if (!TABS_ORDER.includes(tabId)) return;
-    activeTab = tabId;
+  function renderReels() {
+    const container = document.getElementById('reel-bars');
+    if (!container) return;
 
-    document.querySelectorAll('.tab-panel').forEach((p) => {
-      p.classList.toggle('is-active', p.id === `panel-${tabId}`);
-    });
-    document.querySelectorAll('[data-nav-tab]').forEach((el) => {
-      const match = el.dataset.navTab === tabId;
-      el.classList.toggle('is-active', match);
-      if (el.getAttribute('role') === 'tab') {
-        el.setAttribute('aria-selected', String(match));
-      }
+    const list = REELS_DATA.filter((r) => {
+      if (reelFilter === 'all') return true;
+      if (reelFilter === 'top') return r.group === 'top';
+      return r.group === 'contrast' || r.id === 'obesidade-cancer' || r.id === 'adesao';
     });
 
-    updatePresentationStepper();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+    if (!list.some((r) => r.id === selectedReel)) selectedReel = list[0].id;
+    container.innerHTML = '';
 
-  function updatePresentationStepper() {
-    const idx = TABS_ORDER.indexOf(activeTab);
-    const panel = document.getElementById(`panel-${activeTab}`);
-    const counter = document.getElementById('pres-counter');
-    const prev = document.getElementById('pres-prev');
-    const next = document.getElementById('pres-next');
-
-    if (counter && panel) counter.textContent = panel.dataset.slideLabel || `0${idx + 1} / 07`;
-    if (prev) prev.disabled = idx <= 0;
-    if (next) next.disabled = idx >= TABS_ORDER.length - 1;
-  }
-
-  function setPresentationMode(enabled) {
-    isPresentationMode = enabled;
-    document.body.classList.toggle('presentation-mode', enabled);
-    const btn = document.getElementById('btn-presentation');
-    const lbl = document.getElementById('pres-toggle-label');
-    if (btn) btn.setAttribute('aria-pressed', String(enabled));
-    if (lbl) lbl.textContent = enabled ? 'Modo Canal' : 'Apresentar';
-    updatePresentationStepper();
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Video Card Builder & YouTube Studio A/B Modal
-     ------------------------------------------------------------------------ */
-
-  let currentModalEp = null;
-  let currentAbVersion = 'A';
-
-  function createVideoCard(ep) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'video-card';
-    const overlayCls = ep.lightOverlay ? 'thumb-editorial-overlay thumb-editorial-overlay--light' : 'thumb-editorial-overlay';
-    btn.innerHTML = `
-      <div class="video-thumb-box">
-        <img src="${ep.img}" alt="${ep.titleA}" loading="lazy" />
-        <div class="${overlayCls}">
-          <span class="thumb-pillar-chip">${ep.pillar}</span>
-          <div class="thumb-headline">${ep.thumbA}</div>
-        </div>
-        <span class="thumb-ab-badge">A/B</span>
-        <span class="thumb-duration tabular-nums">${ep.duration}</span>
-      </div>
-      <div>
-        <h3 class="video-card-title">${ep.titleA}</h3>
-        <div class="video-card-meta">
-          <span>Dr. Paulo Guimarães · ${ep.pillar}</span>
-          <span class="video-origin-tag">${ep.origin}</span>
-        </div>
-      </div>
-    `;
-    btn.addEventListener('click', () => openWatchModal(ep.id));
-    return btn;
-  }
-
-  function openWatchModal(epId) {
-    const ep = EPISODES_DATA.find((e) => e.id === epId) || EPISODES_DATA[0];
-    currentModalEp = ep;
-    currentAbVersion = 'A';
-
-    document.getElementById('modal-pillar-tag').textContent = ep.pillar;
-    document.getElementById('modal-origin-note').textContent = ep.origin;
-    document.getElementById('modal-thumb-img').src = ep.img;
-    const modalOverlay = document.querySelector('#watch-modal-backdrop .thumb-editorial-overlay');
-    if (modalOverlay) modalOverlay.classList.toggle('thumb-editorial-overlay--light', Boolean(ep.lightOverlay));
-    document.getElementById('modal-duration').textContent = ep.duration;
-    document.getElementById('modal-step-1').textContent = ep.step1;
-    document.getElementById('modal-step-2').textContent = ep.step2;
-    document.getElementById('modal-step-3').textContent = ep.step3;
-    document.getElementById('modal-cfm-note').textContent = ep.cfm;
-
-    applyAbVersion('A');
-    document.getElementById('watch-modal-backdrop').classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function applyAbVersion(ver) {
-    if (!currentModalEp) return;
-    currentAbVersion = ver;
-    const isA = ver === 'A';
-    document.getElementById('modal-ab-chip').textContent = isA
-      ? 'Versão A · Teste A/B Studio (Direta)'
-      : 'Versão B · Teste A/B Studio (Pergunta)';
-    document.getElementById('modal-thumb-headline').textContent = isA
-      ? currentModalEp.thumbA
-      : currentModalEp.thumbB;
-    document.getElementById('modal-video-heading').textContent = isA
-      ? currentModalEp.titleA
-      : currentModalEp.titleB;
-    document.getElementById('btn-ab-a').classList.toggle('is-active', isA);
-    document.getElementById('btn-ab-b').classList.toggle('is-active', !isA);
-  }
-
-  function closeWatchModal() {
-    document.getElementById('watch-modal-backdrop').classList.remove('is-open');
-    document.body.style.overflow = '';
-  }
-
-  function renderHomeVideos() {
-    const grid = document.getElementById('home-videos-grid');
-    if (!grid) return;
-    grid.innerHTML = '';
-    EPISODES_DATA.filter((e) => e.featuredOnHome).forEach((ep) => {
-      grid.appendChild(createVideoCard(ep));
-    });
-  }
-
-  function renderCatalogVideos(pillar = 'all') {
-    const grid = document.getElementById('all-videos-grid');
-    if (!grid) return;
-    grid.innerHTML = '';
-    const list = EPISODES_DATA.filter((e) => e.id !== 'ep-trailer' && (pillar === 'all' || e.pillar === pillar));
-    list.forEach((ep) => grid.appendChild(createVideoCard(ep)));
-  }
-
-  /* ------------------------------------------------------------------------
-     4. Shorts (9:16 Seasons)
-     ------------------------------------------------------------------------ */
-
-  function renderShortsInto(targetId) {
-    const grid = document.getElementById(targetId);
-    if (!grid) return;
-    grid.innerHTML = '';
-    SHORTS_DATA.forEach((s) => {
+    list.forEach((r) => {
+      const pct = Math.max(2.2, (r.views / 30.2) * 100);
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'short-card';
+      btn.className = `reel-row${r.id === selectedReel ? ' is-selected' : ''}`;
       btn.innerHTML = `
-        <div class="short-thumb">
-          <img src="${s.img}" alt="${s.title}" loading="lazy" />
-          <div class="short-overlay">
-            <span class="short-season-badge">${s.season}</span>
-            <div class="short-hook-text">${s.hook}</div>
-          </div>
+        <div class="reel-row-top">
+          <span>
+            <span class="reel-title">${r.label}</span>
+            <span class="reel-tag">${r.tag}</span>
+          </span>
+          <span class="reel-views tabular-nums">${r.viewsLabel}</span>
         </div>
-        <h3 class="short-card-title">${s.title}</h3>
-        <span class="short-card-meta">${s.meta}</span>
-      `;
-      btn.addEventListener('click', () => openWatchModal(s.linkedEp));
-      grid.appendChild(btn);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Instagram Diagnostic Chart & Translator
-     ------------------------------------------------------------------------ */
-
-  let selectedReelId = REELS_DIAG[0].id;
-
-  function renderInstagramDiag() {
-    const list = document.getElementById('home-reel-list');
-    if (!list) return;
-    list.innerHTML = '';
-
-    REELS_DIAG.forEach((r) => {
-      const pct = Math.max(2.5, (r.views / 30.2) * 100);
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `reel-item${r.id === selectedReelId ? ' is-selected' : ''}`;
-      btn.innerHTML = `
-        <div class="reel-top">
-          <span class="reel-name">${r.name}</span>
-          <span class="reel-val tabular-nums">${r.label}</span>
-        </div>
-        <div class="reel-track">
-          <div class="reel-bar reel-bar--${r.kind}" style="width:${pct.toFixed(1)}%"></div>
+        <div class="bar-track">
+          <div class="bar-fill bar-fill--${r.type}" style="width:${pct.toFixed(1)}%"></div>
         </div>
       `;
       btn.addEventListener('click', () => {
-        selectedReelId = r.id;
-        renderInstagramDiag();
+        selectedReel = r.id;
+        renderReels();
       });
-      list.appendChild(btn);
+      container.appendChild(btn);
     });
 
-    const cur = REELS_DIAG.find((r) => r.id === selectedReelId) || REELS_DIAG[0];
-    document.getElementById('tr-title').textContent = cur.name;
-    document.getElementById('tr-metric').textContent = `${cur.label} views no Instagram · ${cur.ratio}`;
-    document.getElementById('tr-steps').innerHTML = `
-      <div class="translator-step"><span>1. Estudo / Evidência</span><p>${cur.s1}</p></div>
-      <div class="translator-step"><span>2. Pergunta Forte</span><p>${cur.s2}</p></div>
-      <div class="translator-step"><span>3. Explicação Clínica</span><p>${cur.s3}</p></div>
+    const cur = REELS_DATA.find((r) => r.id === selectedReel) || list[0];
+    document.getElementById('anatomy-title').textContent = cur.epTitle;
+    document.getElementById('anatomy-metric').textContent = `${cur.viewsLabel} views no Instagram · ${cur.ratio}`;
+    document.getElementById('anatomy-steps').innerHTML = `
+      <div class="anatomy-step"><span>1. Um estudo / evidência</span><p>${cur.step1}</p></div>
+      <div class="anatomy-step"><span>2. Uma pergunta forte</span><p>${cur.step2}</p></div>
+      <div class="anatomy-step"><span>3. Uma explicação clínica</span><p>${cur.step3}</p></div>
     `;
+    document.getElementById('anatomy-note').innerHTML = cur.note;
   }
 
   /* ------------------------------------------------------------------------
-     6. Playlists & Cadence Simulator
-     ------------------------------------------------------------------------ */
-
-  function renderPlaylists() {
-    const grid = document.getElementById('playlists-grid');
-    if (!grid) return;
-    grid.innerHTML = PLAYLISTS_DATA.map(
-      (p) => `
-        <article class="playlist-card">
-          <div class="playlist-stack">
-            <div class="playlist-thumb">
-              <img src="${p.img}" alt="${p.title}" loading="lazy" />
-              <div class="playlist-count-bar">
-                <span>${p.phase}</span>
-                <span>${p.count}</span>
-              </div>
-            </div>
-          </div>
-          <h3>${p.title}</h3>
-          <p>${p.desc}</p>
-          <span class="playlist-base">${p.base}</span>
-        </article>
-      `
-    ).join('');
-  }
-
-  function renderCadence(mode) {
-    const cfg = CADENCE_DATA[mode];
-    if (!cfg) return;
-    document.getElementById('cadence-steps').innerHTML = cfg.steps
-      .map((s) => `<div class="cadence-step"><span>${s.k}</span><strong>${s.t}</strong><p>${s.d}</p></div>`)
-      .join('');
-    document.getElementById('cadence-metrics').innerHTML = cfg.metrics
-      .map(([n, l]) => `<div class="cadence-metric-box"><strong class="tabular-nums">${n}</strong><span>${l}</span></div>`)
-      .join('');
-    document.getElementById('cadence-note').textContent = cfg.note;
-  }
-
-  /* ------------------------------------------------------------------------
-     7. Benchmark Channels Table
+     3. Benchmark Table
      ------------------------------------------------------------------------ */
 
   let benchRegion = 'all';
@@ -647,27 +374,27 @@
     const tbody = document.getElementById('bench-tbody');
     if (!tbody) return;
 
-    let rows = BENCHMARK_DATA.filter((c) => benchRegion === 'all' || c.region === benchRegion);
-    if (benchSort === 'desc') rows = [...rows].sort((a, b) => b.subs - a.subs);
-    if (benchSort === 'asc') rows = [...rows].sort((a, b) => a.subs - b.subs);
+    let rows = BENCHMARK_CHANNELS.filter((c) => benchRegion === 'all' || c.region === benchRegion);
+    if (benchSort === 'desc') rows = [...rows].sort((a, b) => b.subsNum - a.subsNum);
+    if (benchSort === 'asc') rows = [...rows].sort((a, b) => a.subsNum - b.subsNum);
 
     const maxLog = Math.log10(7330000);
     const minLog = Math.log10(50000);
 
     tbody.innerHTML = rows
       .map((c) => {
-        const pct = Math.max(8, Math.min(100, ((Math.log10(c.subs) - minLog) / (maxLog - minLog)) * 100));
+        const pct = Math.max(8, Math.min(100, ((Math.log10(c.subsNum) - minLog) / (maxLog - minLog)) * 100));
         return `
           <tr>
             <td>
-              <a href="${c.url}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--yt-text);">${c.name} ↗</a>
-              <span class="region-pill region-pill--${c.region.toLowerCase()}">${c.region}</span>
+              <a class="channel-link" href="${c.url}" target="_blank" rel="noopener noreferrer">${c.name} ↗</a>
+              <span class="region-tag region-tag--${c.region.toLowerCase()}">${c.region}</span>
             </td>
             <td>
-              <strong class="tabular-nums" style="font-family:var(--font-mono);font-size:0.84rem;">${c.label}</strong>
-              <div class="subs-bar-bg"><div class="subs-bar-fg" style="width:${pct.toFixed(1)}%"></div></div>
+              <strong class="tabular-nums" style="font-family:var(--font-mono);font-size:0.84rem;">${c.subsLabel}</strong>
+              <div class="subs-bar-track"><div class="subs-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
             </td>
-            <td style="color:var(--yt-text-secondary);">${c.why}</td>
+            <td style="color:var(--text-secondary);">${c.why}</td>
           </tr>
         `;
       })
@@ -675,87 +402,107 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Live YouTube Search
+     4. YouTube 2026 Dossier
      ------------------------------------------------------------------------ */
 
-  function initSearch() {
-    const input = document.getElementById('yt-search-input');
-    const dropdown = document.getElementById('search-results-dropdown');
-    const form = document.getElementById('yt-search-form');
-    if (!input || !dropdown) return;
-
-    const index = [
-      ...EPISODES_DATA.map((e) => ({ title: e.titleA, meta: `Episódio · ${e.pillar}`, action: () => openWatchModal(e.id) })),
-      ...BENCHMARK_DATA.map((b) => ({ title: `${b.name} (${b.label})`, meta: `Referência · ${b.region}`, action: () => switchTab('referencias') })),
-      { title: 'Resolução CFM 2.336/2023 e Identidade Visual', meta: 'Aba ID Visual & CFM', action: () => switchTab('sobre') },
-      { title: 'O que mudou no YouTube em 2026 (AIR, Made on YouTube, Monetização)', meta: 'Aba ID Visual & CFM', action: () => switchTab('sobre') },
-      { title: 'Simulador de Rotina Semanal vs. Quinzenal', meta: 'Aba Playlists', action: () => switchTab('playlists') },
-      { title: 'Decisões e próximos passos da reunião', meta: 'Aba Decisões', action: () => switchTab('decisoes') }
-    ];
-
-    const runSearch = () => {
-      const q = input.value.trim().toLowerCase();
-      if (!q) {
-        dropdown.classList.remove('is-open');
-        return;
-      }
-      const hits = index.filter((item) => item.title.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q)).slice(0, 6);
-      dropdown.innerHTML = '';
-
-      if (!hits.length) {
-        dropdown.innerHTML = `<div style="padding:12px 14px;font-size:0.82rem;color:var(--yt-text-muted);">Nenhum resultado para “${q}”.</div>`;
-      } else {
-        hits.forEach((h) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'search-result-item';
-          btn.innerHTML = `<span>${h.title}</span><span class="search-result-meta">${h.meta}</span>`;
-          btn.addEventListener('click', () => {
-            dropdown.classList.remove('is-open');
-            input.value = '';
-            h.action();
-          });
-          dropdown.appendChild(btn);
-        });
-      }
-      dropdown.classList.add('is-open');
-    };
-
-    input.addEventListener('input', runSearch);
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      runSearch();
-    });
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.topbar-search-wrap')) dropdown.classList.remove('is-open');
-    });
+  function renderYt2026(key) {
+    const d = YT_2026[key];
+    const box = document.getElementById('yt-dossier-detail');
+    if (!d || !box) return;
+    box.innerHTML = `
+      <div>
+        <div class="dossier-detail-kicker">${d.kicker}</div>
+        <h3>${d.title}</h3>
+        <p>${d.body}</p>
+        <div class="dossier-visual">${d.visual}</div>
+      </div>
+      <div class="dossier-takeaway">${d.takeaway}</div>
+    `;
   }
 
   /* ------------------------------------------------------------------------
-     9. CFM Checklist & Decisions Tracker (localStorage)
+     5. Pillars & Cadence Simulator
+     ------------------------------------------------------------------------ */
+
+  let selectedPillar = PILLARS[0].id;
+
+  function renderPillars() {
+    const grid = document.getElementById('pillars-grid');
+    const bar = document.getElementById('pillar-detail-bar');
+    if (!grid || !bar) return;
+
+    grid.innerHTML = '';
+    PILLARS.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `pillar-card${p.id === selectedPillar ? ' is-selected' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(p.id === selectedPillar));
+      btn.innerHTML = `
+        <div>
+          <span class="pillar-tag">${p.tag}</span>
+          <h3>${p.title}</h3>
+          <p>${p.format}</p>
+        </div>
+        <div class="pillar-evidence">${p.base}</div>
+      `;
+      btn.addEventListener('click', () => {
+        selectedPillar = p.id;
+        renderPillars();
+      });
+      grid.appendChild(btn);
+    });
+
+    const cur = PILLARS.find((p) => p.id === selectedPillar) || PILLARS[0];
+    bar.innerHTML = `
+      <div>
+        <h4>${cur.title} · ${cur.format}</h4>
+        <p>${cur.desc}</p>
+      </div>
+      <div class="pillar-example-box">
+        <span>Exemplo de pauta alinhada ao estudo</span>
+        <strong>${cur.example}</strong>
+      </div>
+    `;
+  }
+
+  function renderCadence(mode) {
+    const cfg = CADENCE[mode];
+    if (!cfg) return;
+    document.getElementById('cadence-flow').innerHTML = cfg.flow
+      .map((s) => `<div class="flow-step"><span>${s.k}</span><strong>${s.t}</strong><p>${s.d}</p></div>`)
+      .join('');
+    document.getElementById('cadence-proj').innerHTML = cfg.proj
+      .map(([n, l]) => `<div class="proj-box"><strong class="tabular-nums">${n}</strong><span>${l}</span></div>`)
+      .join('');
+    document.getElementById('cadence-note').textContent = cfg.note;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. CFM Checklist & Meeting Decisions
      ------------------------------------------------------------------------ */
 
   function initCfm() {
     const chks = Array.from(document.querySelectorAll('.cfm-chk'));
-    const box = document.getElementById('cfm-status');
-    const txt = document.getElementById('cfm-status-txt');
-    const badge = document.getElementById('cfm-status-badge');
+    const status = document.getElementById('cfm-status');
+    const txt = document.getElementById('cfm-txt');
+    const badge = document.getElementById('cfm-badge');
     const update = () => {
-      const n = chks.filter((c) => c.checked).length;
-      const ok = n === chks.length;
-      txt.textContent = `${n} de ${chks.length} verificados`;
+      const done = chks.filter((c) => c.checked).length;
+      const ok = done === chks.length;
+      txt.textContent = `${done} de ${chks.length} itens verificados`;
       badge.textContent = ok ? 'Apto CFM ✓' : 'Em revisão';
-      box.classList.toggle('is-ready', ok);
+      status.classList.toggle('is-ready', ok);
     };
     chks.forEach((c) => c.addEventListener('change', update));
     update();
   }
 
-  const DEC_KEY = 'drpaulo_yt_channel_decisions_v2';
+  const STORAGE_KEY = 'drpaulo_estudo_decisoes_v3';
 
   function loadDec() {
     try {
-      return JSON.parse(localStorage.getItem(DEC_KEY) || '{}');
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     } catch {
       return {};
     }
@@ -763,7 +510,7 @@
 
   function saveDec(state) {
     try {
-      localStorage.setItem(DEC_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {}
   }
 
@@ -773,7 +520,7 @@
     const state = loadDec();
     grid.innerHTML = '';
 
-    DECISIONS_DATA.forEach((d, idx) => {
+    DECISIONS.forEach((d, idx) => {
       const entry = state[d.id] || { done: false, note: '' };
       const card = document.createElement('div');
       card.className = `decision-card${entry.done ? ' is-done' : ''}`;
@@ -817,111 +564,118 @@
 
   function updateDecProgress() {
     const state = loadDec();
-    const done = DECISIONS_DATA.filter((d) => state[d.id]?.done).length;
-    document.getElementById('dec-count').textContent = `${done} de ${DECISIONS_DATA.length} decisões alinhadas`;
-    document.getElementById('dec-progress').style.width = `${(done / DECISIONS_DATA.length) * 100}%`;
+    const done = DECISIONS.filter((d) => state[d.id]?.done).length;
+    document.getElementById('dec-count').textContent = `${done} de ${DECISIONS.length} decisões alinhadas`;
+    document.getElementById('dec-fill').style.width = `${(done / DECISIONS.length) * 100}%`;
   }
 
   /* ------------------------------------------------------------------------
-     10. Theme Toggle, Subscribe Button & Bootstrap
+     7. Theme, Scroll Spy & Presentation Slide Mode
      ------------------------------------------------------------------------ */
+
+  const sections = Array.from(document.querySelectorAll('.report-section'));
+  const navLinks = Array.from(document.querySelectorAll('.chapter-link'));
+  let isPresentation = false;
+  let slideIdx = 0;
 
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    const moon = document.getElementById('theme-icon-moon');
-    const sun = document.getElementById('theme-icon-sun');
-    if (moon && sun) {
-      moon.style.display = theme === 'dark' ? 'none' : 'block';
-      sun.style.display = theme === 'dark' ? 'block' : 'none';
-    }
+    document.getElementById('icon-moon').style.display = theme === 'dark' ? 'none' : 'block';
+    document.getElementById('icon-sun').style.display = theme === 'dark' ? 'block' : 'none';
     try {
-      localStorage.setItem('drpaulo_yt_theme', theme);
+      localStorage.setItem('drpaulo_report_theme', theme);
     } catch {}
   }
 
+  function updateProgress() {
+    const bar = document.getElementById('reading-progress');
+    if (!bar) return;
+    if (isPresentation) {
+      bar.style.width = `${((slideIdx + 1) / sections.length) * 100}%`;
+      return;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = max > 0 ? `${Math.min(100, Math.max(0, (window.scrollY / max) * 100))}%` : '0%';
+  }
+
+  function showSlide(idx) {
+    slideIdx = Math.max(0, Math.min(sections.length - 1, idx));
+    sections.forEach((s, i) => s.classList.toggle('is-current-slide', i === slideIdx));
+    const main = document.getElementById('report-main');
+    if (main) main.scrollTop = 0;
+
+    document.getElementById('deck-prev').disabled = slideIdx === 0;
+    document.getElementById('deck-next').disabled = slideIdx === sections.length - 1;
+    const title = (sections[slideIdx].dataset.slideTitle || '').replace(/^\d+\s*·\s*/, '');
+    document.getElementById('deck-counter').textContent = `0${slideIdx + 1} / 0${sections.length} · ${title}`;
+    document.querySelectorAll('.deck-dot').forEach((d, i) => d.classList.toggle('is-active', i === slideIdx));
+    updateProgress();
+  }
+
+  function setPresentation(enabled) {
+    isPresentation = enabled;
+    document.body.classList.toggle('presentation-mode', enabled);
+    document.getElementById('btn-presentation').setAttribute('aria-pressed', String(enabled));
+    document.getElementById('pres-label').textContent = enabled ? 'Modo Leitura' : 'Apresentar';
+
+    if (enabled) {
+      const activeIdx = navLinks.findIndex((l) => l.classList.contains('is-active'));
+      showSlide(activeIdx >= 0 ? activeIdx : 0);
+    } else {
+      sections.forEach((s) => s.classList.remove('is-current-slide'));
+      sections[0]?.classList.add('is-current-slide');
+      sections[slideIdx]?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      updateProgress();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    // Restore saved theme
     let savedTheme = 'light';
     try {
-      savedTheme = localStorage.getItem('drpaulo_yt_theme') || 'light';
+      savedTheme = localStorage.getItem('drpaulo_report_theme') || 'light';
     } catch {}
     setTheme(savedTheme);
 
-    // Render all channel modules
-    renderHomeVideos();
-    renderCatalogVideos('all');
-    renderShortsInto('home-shorts-grid');
-    renderShortsInto('all-shorts-grid');
-    renderInstagramDiag();
-    renderPlaylists();
-    renderCadence('weekly');
+    renderReels();
     renderBenchmark();
-    initSearch();
+    renderYt2026('engines');
+    renderPillars();
+    renderCadence('weekly');
     initCfm();
     renderDecisions();
 
-    // Navigation bindings (tabs, rail, CTAs, logo)
-    document.querySelectorAll('[data-nav-tab]').forEach((el) => {
-      el.addEventListener('click', () => switchTab(el.dataset.navTab));
-    });
-    document.getElementById('logo-home-link')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchTab('inicio');
-    });
-
-    // Rail toggle
-    document.getElementById('btn-toggle-rail')?.addEventListener('click', () => {
-      document.body.classList.toggle('rail-collapsed');
+    // Render slide dots
+    const dotsEl = document.getElementById('deck-dots');
+    sections.forEach((sec, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = `deck-dot${idx === 0 ? ' is-active' : ''}`;
+      dot.title = sec.dataset.slideTitle || `Slide ${idx + 1}`;
+      dot.setAttribute('aria-label', `Ir para ${dot.title}`);
+      dot.addEventListener('click', () => showSlide(idx));
+      dotsEl.appendChild(dot);
     });
 
-    // Theme toggle
-    document.getElementById('btn-theme')?.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      setTheme(next);
-    });
-
-    // Subscribe micro-interaction
-    const subBtn = document.getElementById('btn-subscribe');
-    subBtn?.addEventListener('click', () => {
-      const subscribed = subBtn.getAttribute('aria-pressed') === 'true';
-      const next = !subscribed;
-      subBtn.setAttribute('aria-pressed', String(next));
-      subBtn.textContent = next ? 'Inscrito ✓' : 'Inscrever-se';
-      subBtn.classList.toggle('yt-pill-primary', !next);
-      subBtn.classList.toggle('yt-pill-subscribed', next);
-    });
-
-    // Trailer modal triggers
-    document.getElementById('trailer-card-trigger')?.addEventListener('click', () => openWatchModal('ep-trailer'));
-    document.getElementById('btn-open-trailer-modal')?.addEventListener('click', () => openWatchModal('ep-trailer'));
-    document.getElementById('btn-close-modal')?.addEventListener('click', closeWatchModal);
-    document.getElementById('watch-modal-backdrop')?.addEventListener('click', (e) => {
-      if (e.target.id === 'watch-modal-backdrop') closeWatchModal();
-    });
-    document.getElementById('btn-ab-a')?.addEventListener('click', () => applyAbVersion('A'));
-    document.getElementById('btn-ab-b')?.addEventListener('click', () => applyAbVersion('B'));
-
-    // Video pillar chips
-    document.querySelectorAll('#video-pillar-chips .yt-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#video-pillar-chips .yt-chip').forEach((c) => c.classList.toggle('is-active', c === chip));
-        renderCatalogVideos(chip.dataset.pillar);
-      });
-    });
-
-    // Cadence chips
-    document.querySelectorAll('[data-cadence]').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('[data-cadence]').forEach((c) => c.classList.toggle('is-active', c === chip));
-        renderCadence(chip.dataset.cadence);
+    // Reel filters
+    document.querySelectorAll('[data-reel-filter]').forEach((b) => {
+      b.addEventListener('click', () => {
+        reelFilter = b.dataset.reelFilter;
+        document.querySelectorAll('[data-reel-filter]').forEach((x) => {
+          x.classList.toggle('is-active', x === b);
+          x.setAttribute('aria-selected', String(x === b));
+        });
+        renderReels();
       });
     });
 
     // Benchmark region + sort
-    document.querySelectorAll('#bench-region-chips .yt-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#bench-region-chips .yt-chip').forEach((c) => c.classList.toggle('is-active', c === chip));
-        benchRegion = chip.dataset.region;
+    document.querySelectorAll('[data-region]').forEach((b) => {
+      b.addEventListener('click', () => {
+        benchRegion = b.dataset.region;
+        document.querySelectorAll('[data-region]').forEach((x) => {
+          x.classList.toggle('is-active', x === b);
+          x.setAttribute('aria-selected', String(x === b));
+        });
         renderBenchmark();
       });
     });
@@ -930,65 +684,92 @@
       renderBenchmark();
     });
 
-    // Decisions Copy & Clear
-    document.getElementById('btn-copy-ata')?.addEventListener('click', async () => {
+    // YouTube 2026 tabs
+    document.querySelectorAll('[data-yt]').forEach((t) => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('[data-yt]').forEach((x) => {
+          x.classList.toggle('is-active', x === t);
+          x.setAttribute('aria-selected', String(x === t));
+        });
+        renderYt2026(t.dataset.yt);
+      });
+    });
+
+    // Cadence chips
+    document.querySelectorAll('[data-cadence]').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('[data-cadence]').forEach((x) => {
+          x.classList.toggle('is-active', x === c);
+          x.setAttribute('aria-selected', String(x === c));
+        });
+        renderCadence(c.dataset.cadence);
+      });
+    });
+
+    // Decision buttons
+    document.getElementById('btn-copy-decisions')?.addEventListener('click', async () => {
       const state = loadDec();
-      const lines = ['Ata de Decisões — Canal YouTube Dr. Paulo Guimarães (2026)', ''];
-      DECISIONS_DATA.forEach((d, idx) => {
-        const entry = state[d.id] || { done: false, note: '' };
-        lines.push(`${entry.done ? '[x]' : '[ ]'} ${idx + 1}. ${d.text}${entry.note?.trim() ? ' — ' + entry.note.trim() : ''}`);
+      const lines = ['Resumo de Decisões — Estudo de Caso: Dr. Paulo Guimarães no YouTube (2026)', ''];
+      DECISIONS.forEach((d, i) => {
+        const e = state[d.id] || { done: false, note: '' };
+        lines.push(`${e.done ? '[x]' : '[ ]'} ${i + 1}. ${d.text}${e.note?.trim() ? ' — ' + e.note.trim() : ''}`);
       });
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
-        const toast = document.getElementById('copy-toast');
-        toast?.classList.add('is-visible');
-        setTimeout(() => toast?.classList.remove('is-visible'), 2200);
+        const fb = document.getElementById('copy-feedback');
+        fb?.classList.add('is-visible');
+        setTimeout(() => fb?.classList.remove('is-visible'), 2200);
       } catch {
-        window.prompt('Copie a ata abaixo:', lines.join('\n'));
+        window.prompt('Copie o resumo abaixo:', lines.join('\n'));
       }
     });
-    document.getElementById('btn-clear-ata')?.addEventListener('click', () => {
+    document.getElementById('btn-reset-decisions')?.addEventListener('click', () => {
       saveDec({});
       renderDecisions();
     });
 
-    // Print & Presentation mode
+    // Header actions
+    document.getElementById('btn-theme')?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
     document.getElementById('btn-print')?.addEventListener('click', () => window.print());
-    document.getElementById('btn-presentation')?.addEventListener('click', () => setPresentationMode(!isPresentationMode));
-    document.getElementById('pres-exit')?.addEventListener('click', () => setPresentationMode(false));
-    document.getElementById('pres-prev')?.addEventListener('click', () => {
-      const i = TABS_ORDER.indexOf(activeTab);
-      if (i > 0) switchTab(TABS_ORDER[i - 1]);
-    });
-    document.getElementById('pres-next')?.addEventListener('click', () => {
-      const i = TABS_ORDER.indexOf(activeTab);
-      if (i < TABS_ORDER.length - 1) switchTab(TABS_ORDER[i + 1]);
-    });
+    document.getElementById('btn-presentation')?.addEventListener('click', () => setPresentation(!isPresentation));
+    document.getElementById('deck-prev')?.addEventListener('click', () => showSlide(slideIdx - 1));
+    document.getElementById('deck-next')?.addEventListener('click', () => showSlide(slideIdx + 1));
+    document.getElementById('deck-exit')?.addEventListener('click', () => setPresentation(false));
+
+    // Scroll spy
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (isPresentation) return;
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              navLinks.forEach((l) => l.classList.toggle('is-active', l.dataset.section === en.target.id));
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 }
+      );
+      sections.forEach((s) => obs.observe(s));
+    }
 
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
-      if (e.key === 'Escape') {
-        if (document.getElementById('watch-modal-backdrop')?.classList.contains('is-open')) {
-          closeWatchModal();
-        } else if (isPresentationMode) {
-          setPresentationMode(false);
-        }
-        return;
-      }
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
-      if (e.key === '/') {
+      if (e.key === 'p' || e.key === 'P') {
         e.preventDefault();
-        document.getElementById('yt-search-input')?.focus();
-      } else if (e.key === 'p' || e.key === 'P') {
-        e.preventDefault();
-        setPresentationMode(!isPresentationMode);
-      } else if (isPresentationMode) {
-        const i = TABS_ORDER.indexOf(activeTab);
-        if (e.key === 'ArrowRight' && i < TABS_ORDER.length - 1) switchTab(TABS_ORDER[i + 1]);
-        if (e.key === 'ArrowLeft' && i > 0) switchTab(TABS_ORDER[i - 1]);
+        setPresentation(!isPresentation);
+      } else if (isPresentation) {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); showSlide(slideIdx + 1); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(slideIdx - 1); }
+        if (e.key === 'Escape') { e.preventDefault(); setPresentation(false); }
       }
     });
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
   });
 })();
