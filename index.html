@@ -3,459 +3,554 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudo de Caso &amp; Análise de Mercado: Dr. Paulo Guimarães no YouTube (2026)</title>
-  <meta name="description" content="Proposta estratégica e análise de mercado para a entrada do Dr. Paulo Guimarães no YouTube: diagnóstico do Instagram, benchmark de 8 canais médicos (vidIQ), mudanças do YouTube em 2026, pilares editoriais e conformidade CFM." />
+  <title>Dr. Paulo Guimarães no YouTube — Estudo de Caso &amp; Análise de Mercado (Brasil, 2026)</title>
+  <meta name="description" content="Levantamento estratégico para a tomada de decisão do Dr. Paulo S. F. Guimarães sobre seu canal no YouTube: diagnóstico do Instagram, dados do mercado brasileiro, referências assistíveis no site, proposta editorial em 5 pilares e conformidade CFM." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <!-- ====================================================================
-       CLEAN YOUTUBE-INSPIRED REPORT HEADER
+       MINIMAL FLOATING EDITORIAL NAVIGATION
        ==================================================================== -->
-  <header class="report-header" role="banner">
-    <div class="header-inner">
-      <a href="#resumo" class="report-brand">
-        <span class="yt-mark" aria-hidden="true">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="#ffffff"><polygon points="8,5 19,12 8,19"/></svg>
+  <header class="site-nav" id="site-nav" role="banner">
+    <div class="nav-inner">
+      <a href="#topo" class="nav-brand">
+        <span class="play-dot" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="#ffffff"><polygon points="8,5 19,12 8,19"/></svg>
         </span>
-        <span class="brand-text-wrap">
-          <span class="brand-name">Dr. Paulo Guimarães</span>
-          <span class="brand-sub">Estudo de Caso · YouTube 2026</span>
-        </span>
+        <span class="nav-brand-name">Dr. Paulo Guimarães</span>
       </a>
 
-      <nav class="chapter-nav" aria-label="Capítulos da proposta">
-        <a href="#resumo" class="chapter-link is-active" data-section="resumo">Resumo</a>
-        <a href="#instagram" class="chapter-link" data-section="instagram">Instagram</a>
-        <a href="#referencias" class="chapter-link" data-section="referencias">Referências</a>
-        <a href="#youtube-2026" class="chapter-link" data-section="youtube-2026">YouTube 2026</a>
-        <a href="#proposta" class="chapter-link" data-section="proposta">Proposta</a>
-        <a href="#cfm" class="chapter-link" data-section="cfm">CFM</a>
-        <a href="#decisoes" class="chapter-link" data-section="decisoes">Decisões</a>
+      <nav class="nav-links" aria-label="Navegação do estudo">
+        <a href="#ponto-de-partida" class="nav-link" data-sec="ponto-de-partida">Instagram</a>
+        <a href="#mercado-brasil" class="nav-link" data-sec="mercado-brasil">Mercado Brasil</a>
+        <a href="#referencias" class="nav-link" data-sec="referencias">Vídeos de Referência</a>
+        <a href="#proposta" class="nav-link" data-sec="proposta">Proposta Editorial</a>
+        <a href="#cfm" class="nav-link" data-sec="cfm">CFM</a>
       </nav>
 
-      <div class="header-actions">
-        <button type="button" id="btn-theme" class="icon-btn" aria-label="Alternar tema claro e escuro" title="Alternar tema Claro / Escuro">
-          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        </button>
-        <button type="button" id="btn-print" class="pill-btn pill-btn-secondary" title="Imprimir ou salvar em PDF">
-          PDF
-        </button>
-        <button type="button" id="btn-presentation" class="pill-btn pill-btn-primary" aria-pressed="false">
-          <span id="pres-label">Apresentar</span>
-          <span class="kbd-hint">P</span>
-        </button>
-      </div>
+      <a href="#decisao" class="nav-cta">Próximo passo</a>
     </div>
-    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+    <div class="scroll-line" id="scroll-line" aria-hidden="true"></div>
   </header>
 
-  <main class="report-main" id="report-main">
+  <main>
     <!-- ==================================================================
-         01. CAPA & RESUMO EXECUTIVO
+         ATO 01 — CAPA CINEMATOGRÁFICA (DR. PAULO EM EVIDÊNCIA)
          ================================================================== -->
-    <section id="resumo" class="report-section hero-section is-current-slide" data-slide-title="01 · Resumo Executivo">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-meta-row">
-            <span class="meta-red">Estudo de Caso &amp; Análise de Mercado</span>
-            <span>·</span>
-            <span>02 dez. 2026</span>
-            <span>·</span>
-            <a href="https://www.instagram.com/drpaulosfguimaraes/" target="_blank" rel="noopener noreferrer">@drpaulosfguimaraes</a>
+    <section id="topo" class="hero-cinema" data-nav-theme="dark">
+      <div class="container">
+        <div class="hero-layout">
+          <div>
+            <img src="./assets/logo-branca.png" alt="Logo oficial Dr. Paulo S. F. Guimarães" class="hero-logo" data-reveal />
+            <div class="hero-eyebrow" data-reveal style="--delay:80ms">Estudo de Caso &amp; Análise de Mercado · 02 dez. 2026</div>
+            <h1 class="hero-headline" data-reveal style="--delay:150ms">
+              A ciência que o senhor já domina, agora na <em>maior tela do Brasil</em>.
+            </h1>
+            <p class="hero-lead" data-reveal style="--delay:220ms">
+              O Dr. Paulo já reúne o que os maiores canais médicos do YouTube valorizam: <strong>PhD em Fisiologia</strong>, <strong>passado cirúrgico</strong> e <strong>prática em nutrologia</strong>. Este levantamento reúne os dados do seu Instagram, do mercado brasileiro e das inovações lá fora para apoiar sua decisão com clareza: começar com <strong>1 vídeo longo por semana + 1 a 2 Shorts</strong>, com foco nos primeiros 12 meses em <strong>autoridade e captação de pacientes</strong>.
+            </p>
+            <div class="hero-actions" data-reveal style="--delay:290ms">
+              <a href="#ponto-de-partida" class="btn-editorial">Ler o levantamento</a>
+              <a href="#referencias" class="btn-outline-light">Assistir às referências aqui</a>
+            </div>
           </div>
 
-          <h1 class="hero-title">Dr. Paulo Guimarães no YouTube</h1>
+          <div class="hero-portrait-stage" data-reveal="scale" style="--delay:180ms">
+            <div class="portrait-frame">
+              <img src="./assets/dr-paulo-jaleco.jpg" alt="Dr. Paulo S. F. Guimarães — Médico Nutrólogo e PhD em Fisiologia" />
+              <div class="portrait-caption-bar">
+                <strong>Dr. Paulo S. F. Guimarães</strong>
+                <span>PhD em Fisiologia (UFPR) · Mestre em Cirurgia (PUC-PR) · Nutrologia (RQE 2451)</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-          <p class="hero-summary">
-            O Dr. Paulo já tem o que os melhores canais médicos do YouTube valorizam: <strong>PhD em Fisiologia</strong>, <strong>passado cirúrgico</strong> e <strong>prática em nutrologia</strong>. Recomendamos começar com <strong>1 vídeo longo por semana</strong> sobre ciência aplicada ao emagrecimento e à longevidade, apoiado por <strong>1 a 2 Shorts</strong>. O objetivo do canal nos primeiros 12 meses deve ser <strong>autoridade e captação de pacientes</strong>, não receita de anúncios.
+        <div class="hero-ledger" data-reveal style="--delay:340ms">
+          <div class="ledger-item">
+            <span class="ledger-num tabular" data-count="60.2" data-suffix=" mil">60,2 mil</span>
+            <span class="ledger-label">Seguidores no Instagram (629 posts)</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-num tabular" data-count="30.2" data-suffix=" mil">30,2 mil</span>
+            <span class="ledger-label">Pico em Reels de ciência aplicada</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-num tabular" data-count="80" data-suffix=" mi">80 mi</span>
+            <span class="ledger-label">Brasileiros assistindo YouTube na TV</span>
+          </div>
+          <div class="ledger-item">
+            <span class="ledger-num">Ano 1</span>
+            <span class="ledger-label">Objetivo: autoridade e consultório</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ATO 02 — PONTO DE PARTIDA: O QUE O INSTAGRAM JÁ PROVOU
+         ================================================================== -->
+    <section id="ponto-de-partida" class="editorial-band editorial-band--paper" data-nav-theme="light">
+      <div class="container">
+        <div class="band-header" data-reveal>
+          <div class="band-index">01 · Ponto de Partida</div>
+          <h2 class="band-title">O público brasileiro já respondeu no <em>seu Instagram</em>.</h2>
+          <p class="band-lead">
+            Analisamos 25 Reels do perfil público <strong>@drpaulosfguimaraes</strong>. A mediana ficou em <strong>3,2 mil visualizações</strong> (5% dos 60,2 mil seguidores), a média em <strong>6,9 mil</strong> e o pico chegou a <strong>30,2 mil</strong>. O padrão é inequívoco: ciência recente em linguagem simples e histórias humanas superam em mais de <strong>50×</strong> os posts motivacionais genéricos.
           </p>
-
-          <div class="hero-actions">
-            <a href="#instagram" class="pill-btn pill-btn-red">Explorar análise de mercado</a>
-            <a href="https://www.instagram.com/drpaulosfguimaraes/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-secondary">Perfil no Instagram ↗</a>
-            <a href="https://drpaulosfguimaraes.com.br/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn-secondary">Site oficial ↗</a>
-          </div>
         </div>
 
-        <aside class="doctor-dossier-card" aria-label="Perfil analisado">
-          <div class="doctor-photo-stage">
-            <img src="./assets/dr-paulo-thumb-jaleco.jpg" alt="Dr. Paulo S. F. Guimarães em jaleco médico" class="doctor-main-img" />
-            <img src="./assets/logo-marrom.png" alt="Logo oficial Dr. Paulo S. F. Guimarães" class="doctor-stage-logo" />
-          </div>
-          <div class="doctor-dossier-body">
-            <div class="doctor-id-row">
-              <div class="doctor-mini-avatar">
-                <img src="./assets/dr-paulo-avatar.jpg" alt="Retrato do Dr. Paulo Guimarães no consultório" />
-              </div>
-              <div>
-                <h2>Dr. Paulo S. F. Guimarães</h2>
-                <span>Emagrecimento, Performance &amp; Longevidade · Curitiba</span>
-              </div>
+        <div class="ig-split">
+          <div class="ig-doctor-column" data-reveal="left">
+            <div class="ig-photo-card">
+              <img src="./assets/dr-paulo-consultorio.jpg" alt="Dr. Paulo Guimarães em seu consultório em Curitiba" loading="lazy" />
             </div>
-
-            <div class="credentials-list">
-              <span class="cred-chip">PhD em Fisiologia (UFPR)</span>
-              <span class="cred-chip">Mestre em Cirurgia (PUC-PR)</span>
-              <span class="cred-chip">Nutrologia · RQE 2451 (ABRAN)</span>
-            </div>
-
-            <div class="health-potential-bar">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-              <span>Elegível ao programa Fontes de Saúde do YouTube Brasil</span>
+            <div class="ig-verdict">
+              <h3>A estrutura de YouTube já está pronta</h3>
+              <p>
+                Os Reels que passaram de 11 mil a 30 mil views já seguem naturalmente a anatomia de um ótimo vídeo de YouTube: <strong>um estudo, uma pergunta forte e uma explicação clínica</strong>.
+              </p>
+              <a href="https://www.instagram.com/drpaulosfguimaraes/" target="_blank" rel="noopener noreferrer" class="ig-profile-link">
+                Abrir @drpaulosfguimaraes ↗
+              </a>
             </div>
           </div>
-        </aside>
-      </div>
 
-      <!-- KPI Strip (YouTube Analytics style) -->
-      <div class="kpi-strip" aria-label="Indicadores principais do estudo">
-        <div class="kpi-card">
-          <span class="kpi-label">Base no Instagram</span>
-          <span class="kpi-value tabular-nums">60,2 mil</span>
-          <span class="kpi-sub">Seguidores · 629 publicações</span>
-        </div>
-        <div class="kpi-card kpi-card--highlight">
-          <span class="kpi-label">Pico em Reels (25 analisados)</span>
-          <span class="kpi-value tabular-nums">30,2 mil</span>
-          <span class="kpi-sub">Média 6,9 mil · Mediana 3,2 mil (5%)</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Ritmo Recomendado</span>
-          <span class="kpi-value tabular-nums">1 Longo + 1–2 Shorts</span>
-          <span class="kpi-sub">Por semana + 1 carrossel de estudo</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Objetivo · Primeiros 12 Meses</span>
-          <span class="kpi-value">Autoridade &amp; Captação</span>
-          <span class="kpi-sub">Foco em pacientes, não em AdSense</span>
+          <div data-reveal="right">
+            <p style="margin:0 0 14px;font-size:0.84rem;color:var(--ink-muted);">
+              Clique em qualquer tema abaixo para ver como ele se converte em um episódio de 10 a 15 minutos no YouTube:
+            </p>
+            <div class="reel-ledger" id="reel-ledger">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ==================================================================
-         02. PONTO DE PARTIDA: DIAGNÓSTICO DO INSTAGRAM
+         ATO 03 — DADOS DO MERCADO BRASILEIRO & YOUTUBE 2026
          ================================================================== -->
-    <section id="instagram" class="report-section" data-slide-title="02 · Ponto de Partida: Instagram">
-      <div class="section-head">
-        <div class="section-kicker">02 · Ponto de Partida</div>
-        <h2 class="section-title">O Instagram já validou o formato que funciona no YouTube</h2>
-        <p class="section-lead">
-          Em 25 Reels analisados no perfil público <strong>@drpaulosfguimaraes</strong>, ciência recente explicada em linguagem simples e histórias humanas alcançaram de <strong>11,4 mil a 30,2 mil views</strong> — enquanto frases motivacionais sem tema médico ficaram entre <strong>242 e 567 views</strong>.
-        </p>
-      </div>
+    <section id="mercado-brasil" class="editorial-band editorial-band--cinema" data-nav-theme="dark">
+      <div class="container">
+        <div class="band-header" data-reveal>
+          <div class="band-index">02 · Cenário Brasil · 2026</div>
+          <h2 class="band-title">Por que o YouTube no <em>Brasil</em> favorece um médico real agora.</h2>
+          <p class="band-lead">
+            Enquanto o feed curto disputa segundos de atenção, o público brasileiro migrou o consumo do YouTube para a sala de estar — e busca médicos reais com credenciais verificáveis para tomar decisões de saúde.
+          </p>
+        </div>
 
-      <div class="analytics-grid">
-        <div class="panel-box">
-          <div class="panel-top">
+        <div class="brazil-hero-stats">
+          <div data-reveal style="--delay:0ms">
+            <div class="mega-stat-num tabular">80<span> mi</span></div>
+            <h3 class="mega-stat-title">A TV conectada superou o celular no Brasil</h3>
+            <p class="mega-stat-desc">
+              80 milhões de brasileiros assistem ao YouTube na Smart TV (+21% no último ano). Na sala de casa, vídeos de 10 a 15 minutos e conversas profundas retêm muito mais atenção do que pílulas apressadas.
+            </p>
+            <span class="mega-stat-source">Fontes: YouTube Brandcast Brasil &amp; Kantar IBOPE Media</span>
+          </div>
+
+          <div data-reveal style="--delay:120ms">
+            <div class="mega-stat-num tabular">7,33<span> mi</span></div>
+            <h3 class="mega-stat-title">Medicina no Brasil já provou escala real</h3>
+            <p class="mega-stat-desc">
+              O canal brasileiro <strong>Planeta Intestino</strong> soma 7,33 mi de inscritos dominando um único tema; o <strong>Dr. Marco Túlio Cavalcanti</strong> (1,18 mi) atinge ~131 mil views por vídeo misturando Shorts e longos.
+            </p>
+            <span class="mega-stat-source">Fonte: Levantamento vidIQ (out. e nov. de 2026)</span>
+          </div>
+
+          <div data-reveal style="--delay:240ms">
+            <div class="mega-stat-num">CRM <span>real</span></div>
+            <h3 class="mega-stat-title">Credibilidade virou fosso competitivo</h3>
+            <p class="mega-stat-desc">
+              Em setembro de 2026, o governo brasileiro notificou o YouTube sobre perfis que simulam médicos com IA. Um médico real com CRM, RQE 2451, PhD e selo de <strong>Fontes de Saúde Brasil</strong> sai muito à frente.
+            </p>
+            <span class="mega-stat-source">Cenário regulatório Brasil · set. 2026</span>
+          </div>
+        </div>
+
+        <div class="studio-editorial-split">
+          <div class="studio-photo-box" data-reveal="left">
+            <img src="./assets/hero-studio.jpg" alt="Referência de direção de arte para estúdio médico de fisiologia e podcast" loading="lazy" />
+          </div>
+
+          <div class="shifts-list" data-reveal="right">
+            <div class="shift-row">
+              <h3>Shorts e longos são motores separados</h3>
+              <p>
+                Um Short de menor alcance <strong>não prejudica</strong> o próximo vídeo longo. Análise da AIR com 18 mil canais aponta <strong>25% a 40% de Shorts</strong> nos uploads como faixa ideal para descoberta.
+              </p>
+              <div class="air-bar-wrap" aria-label="Proporção sugerida: 60 a 75% vídeos longos e 25 a 40% Shorts">
+                <div class="air-bar-long">Longos · 60%–75%</div>
+                <div class="air-bar-short">Shorts · 25%–40%</div>
+              </div>
+            </div>
+
+            <div class="shift-row">
+              <h3>Recursos do Made on YouTube (set. 2026)</h3>
+              <p>
+                Edição assistida por IA, <strong>testes A/B nativos no Studio</strong> para títulos e miniaturas, proteção de imagem e voz e <strong>Shorts organizados em temporadas e episódios</strong> — ideal para séries semanais.
+              </p>
+            </div>
+
+            <div class="shift-row">
+              <h3>Por que o foco do Ano 1 é consultório (e não AdSense)</h3>
+              <p>
+                A barra de monetização para canais novos subiu para <strong>8.000 horas de exibição</strong> ou <strong>20 milhões de views em Shorts</strong> (mantendo 1.000 inscritos). Para um especialista, o retorno real dos primeiros 12 meses vem de <strong>autoridade e pacientes qualificados</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ATO 04 — LABORATÓRIO DE REFERÊNCIAS (VÍDEOS EMBUTIDOS NO SITE)
+         ================================================================== -->
+    <section id="referencias" class="editorial-band editorial-band--white" data-nav-theme="light">
+      <div class="container">
+        <div class="band-header" data-reveal>
+          <div class="band-index">03 · Vídeos de Referência Indexados</div>
+          <h2 class="band-title">Assista aqui mesmo: o que funciona no <em>Brasil</em> e as <em>inovações lá fora</em>.</h2>
+          <p class="band-lead">
+            Selecionamos exemplos reais para assistir diretamente nesta página, sem precisar sair do estudo. Separamos claramente os <strong>canais brasileiros</strong> (referência direta do seu público) dos <strong>canais internacionais</strong> (laboratório de formatos inovadores para importar antes da concorrência).
+          </p>
+        </div>
+
+        <div class="cinema-mode-switch" role="tablist" aria-label="Filtrar vídeos de referência">
+          <button type="button" class="scope-btn is-active" data-scope="all" role="tab" aria-selected="true">Todos os exemplos (7)</button>
+          <button type="button" class="scope-btn" data-scope="BR" role="tab" aria-selected="false">Brasil · Público Direto (2)</button>
+          <button type="button" class="scope-btn" data-scope="INTL" role="tab" aria-selected="false">Mundo Afora · Inovação de Formato (5)</button>
+        </div>
+
+        <div class="cinema-hub" data-reveal>
+          <div class="player-stage">
+            <div class="video-viewport" id="video-viewport">
+              <!-- Populated by app.js with click-to-play YouTube nocookie iframe -->
+            </div>
+            <div class="player-caption">
+              <span class="player-tag" id="player-tag"></span>
+              <h3 id="player-title"></h3>
+              <p id="player-desc"></p>
+              <div class="player-takeaway" id="player-takeaway"></div>
+            </div>
+          </div>
+
+          <div class="playlist-selector" id="ref-playlist" role="listbox" aria-label="Selecionar vídeo de referência">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Benchmark Separation: Brazil (Direct Market) vs Global (Format Innovation) -->
+        <div class="benchmark-split">
+          <div data-reveal="left">
+            <h3 class="bench-group-title">Mercado Brasil (Seu Público)</h3>
+            <p class="bench-group-sub">
+              Canais médicos brasileiros que validam o apetite do público local por saúde baseada em autoridade (vidIQ, out./nov. 2026).
+            </p>
+            <div class="bench-rows">
+              <div class="bench-row">
+                <span class="bench-name">Planeta Intestino · Dr. Fernando Lemos</span>
+                <span class="bench-subs tabular">7,33 mi</span>
+                <p class="bench-why">Domínio de um único tema de saúde no Brasil — prova do potencial de foco editorial claro.</p>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Dr. Marco Túlio Cavalcanti</span>
+                <span class="bench-subs tabular">1,18 mi</span>
+                <p class="bench-why">Médico brasileiro com alto retorno por vídeo (~131 mil views em média), combinando Shorts e vídeos longos.</p>
+              </div>
+            </div>
+            <p class="method-footnote">
+              Os views por vídeo são cálculo aproximado (views totais ÷ número de vídeos), usados apenas para comparação — não são métrica oficial do YouTube.
+            </p>
+          </div>
+
+          <div data-reveal="right">
+            <h3 class="bench-group-title">Mundo Afora (Inovação para Importar)</h3>
+            <p class="bench-group-sub">
+              O que médicos e PhDs referência nos EUA, Reino Unido e Espanha estão fazendo de mais avançado em formato — oportunidade de diferenciação no Brasil.
+            </p>
+            <div class="bench-rows">
+              <div class="bench-row">
+                <span class="bench-name">FoundMyFitness · EUA</span>
+                <span class="bench-subs tabular">710 mil</span>
+                <p class="bench-why"><strong>Inovação:</strong> PhD + ciência da longevidade com Shorts cirúrgicos que empurram audiência para o episódio longo.</p>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Peter Attia MD · EUA</span>
+                <span class="bench-subs tabular">1,04 mi</span>
+                <p class="bench-why"><strong>Inovação:</strong> referência global em healthspan e longevidade com profundidade fisiológica (~30 min).</p>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Vida Potencial · Espanha</span>
+                <span class="bench-subs tabular">1,25 mi</span>
+                <p class="bench-why"><strong>Inovação:</strong> apenas 152 vídeos, entrevistas longas para TV com ~161 mil views por vídeo (modelo Fase 2).</p>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Dr. Hernández · Espanha</span>
+                <span class="bench-subs tabular">931 mil</span>
+                <p class="bench-why"><strong>Inovação:</strong> modelo Shorts em primeiro lugar (37 de 48 uploads recentes), acelerando descoberta.</p>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">The Doctor's Kitchen · Reino Unido</span>
+                <span class="bench-subs tabular">813 mil</span>
+                <p class="bench-why"><strong>Inovação:</strong> médico que traduz nutrição baseada em evidência em escolhas práticas do cotidiano.</p>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Barbell Medicine · EUA</span>
+                <span class="bench-subs tabular">76 mil</span>
+                <p class="bench-why"><strong>Inovação:</strong> casos clínicos e fisiologia do exercício com rigor científico — muito próximo do PhD do Dr. Paulo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ATO 05 — A PROPOSTA EDITORIAL (5 PILARES COM AS IMAGENS CRIADAS)
+         ================================================================== -->
+    <section id="proposta" class="editorial-band editorial-band--cinema" data-nav-theme="dark">
+      <div class="container">
+        <div class="band-header" data-reveal>
+          <div class="band-index">04 · Proposta de Posicionamento &amp; Conteúdo</div>
+          <h2 class="band-title">Um posicionamento que <em>ninguém mais</em> consegue copiar.</h2>
+        </div>
+
+        <blockquote class="manifesto-quote" data-reveal>
+          “O médico que operou, fez PhD em fisiologia e agora trata obesidade com ciência.”
+        </blockquote>
+
+        <div class="pillars-editorial">
+          <article class="pillar-feature" data-reveal>
+            <div class="pillar-media">
+              <img src="./assets/thumb-estudo.jpg" alt="Direção visual do pilar Estudo da semana — pesquisa científica e fisiologia" loading="lazy" />
+            </div>
+            <div class="pillar-copy">
+              <span class="pillar-num">Pilar 01 · Fase 1</span>
+              <h3>Estudo da semana</h3>
+              <span class="pillar-format-line">Longo de 10 a 15 min + Short de apoio</span>
+              <p>
+                Um estudo científico recente de alto interesse traduzido em linguagem simples, direta e clinicamente responsável — explicando o que o estudo realmente provou e o que muda na rotina do paciente.
+              </p>
+              <div class="pillar-proof">Validado no seu Instagram: Reels de estudos chegaram a 30,2 mil views</div>
+            </div>
+          </article>
+
+          <article class="pillar-feature pillar-feature--reverse" data-reveal>
+            <div class="pillar-media">
+              <img src="./assets/thumb-emagrecimento.jpg" alt="Direção visual do pilar Emagrecimento sem mito — nutrologia e ciência" loading="lazy" />
+            </div>
+            <div class="pillar-copy">
+              <span class="pillar-num">Pilar 02 · Fase 1</span>
+              <h3>Emagrecimento sem mito</h3>
+              <span class="pillar-format-line">Longo explicativo · Adesão, canetas e massa magra, gordura abdominal</span>
+              <p>
+                Respostas definitivas sobre os temas mais buscados pelos brasileiros: por que saber o que comer não garante adesão, como preservar massa muscular durante o uso de canetas, gordura visceral e quando a bariátrica faz sentido.
+              </p>
+              <div class="pillar-proof">Validado no seu Instagram: Reel de adesão (30,1 mil) e bariátrica (12,5 mil)</div>
+            </div>
+          </article>
+
+          <article class="pillar-feature" data-reveal>
+            <div class="pillar-media">
+              <img src="./assets/thumb-longevidade.jpg" alt="Direção visual do pilar Longevidade e performance — saúde muscular e autonomia" loading="lazy" />
+            </div>
+            <div class="pillar-copy">
+              <span class="pillar-num">Pilar 03 · Fase 1</span>
+              <h3>Longevidade e performance</h3>
+              <span class="pillar-format-line">Série organizada em temporadas</span>
+              <p>
+                Importando a inovação global de <strong>Peter Attia MD</strong> e <strong>FoundMyFitness</strong> para o português: temporadas estruturadas sobre healthspan, força, massa magra e prevenção metabólica.
+              </p>
+              <div class="pillar-proof">Inovação 2026: aproveita o novo recurso de temporadas e episódios do YouTube</div>
+            </div>
+          </article>
+
+          <article class="pillar-feature pillar-feature--reverse" data-reveal>
+            <div class="pillar-media">
+              <img src="./assets/dr-paulo-thumb-mesa.jpg" alt="Dr. Paulo Guimarães em seu consultório — pilar Casos e bastidores clínicos" loading="lazy" />
+            </div>
+            <div class="pillar-copy">
+              <span class="pillar-num">Pilar 04 · Fase 1</span>
+              <h3>Casos e bastidores clínicos</h3>
+              <span class="pillar-format-line">Shorts e vlog curto</span>
+              <p>
+                Aproximação humana com rigor ético: bastidores da rotina do Dr. Paulo, seus próprios hábitos de treino/alimentação e aprendizados de casos clínicos (com consentimento e sigilo absoluto).
+              </p>
+              <div class="pillar-proof">Validado no seu Instagram: histórias e hábitos de 11,4 mil a 20,4 mil views</div>
+            </div>
+          </article>
+
+          <article class="pillar-feature" data-reveal>
+            <div class="pillar-media">
+              <img src="./assets/thumb-podcast.jpg" alt="Direção visual do pilar Entrevistas Fase 2 — estúdio de podcast médico para TV" loading="lazy" />
+            </div>
+            <div class="pillar-copy">
+              <span class="pillar-num">Pilar 05 · Fase 2</span>
+              <h3>Entrevistas longas</h3>
+              <span class="pillar-format-line">Podcast de 40 a 60 min (pensado para a TV)</span>
+              <p>
+                Após consolidar a rotina da Fase 1, trazer para o Brasil o modelo de alto retorno do canal <strong>Vida Potencial</strong> (~161 mil views por vídeo): conversas profundas com médicos e pesquisadores, impulsionadas por Shorts de divulgação.
+              </p>
+              <div class="pillar-proof">Alinhado à virada de consumo: 80 milhões de brasileiros no YouTube pela TV</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ATO 06 — CUIDADOS ÉTICOS (RESOLUÇÃO CFM 2.336/2023)
+         ================================================================== -->
+    <section id="cfm" class="editorial-band editorial-band--paper" data-nav-theme="light">
+      <div class="container">
+        <div class="band-header" data-reveal>
+          <div class="band-index">05 · Segurança &amp; Ética Médica</div>
+          <h2 class="band-title">Crescer com tranquilidade sob a <em>Resolução CFM 2.336/2023</em>.</h2>
+          <p class="band-lead">
+            Em vigor desde março de 2024, a norma traz diretrizes objetivas para a comunicação médica. Respeitar esses quatro pilares protege o CRM e reforça exatamente a imagem séria que atrai pacientes particulares.
+          </p>
+        </div>
+
+        <div class="cfm-editorial" data-reveal>
+          <div class="cfm-row">
+            <span class="cfm-num">01</span>
             <div>
-              <h3 class="panel-title">Desempenho dos 25 Reels analisados</h3>
-              <p class="panel-sub">Clique em qualquer tema para ver como ele se traduz em um episódio longo de YouTube.</p>
-            </div>
-            <div class="yt-chips" role="tablist" aria-label="Filtrar dados de Reels">
-              <button type="button" class="yt-chip is-active" data-reel-filter="all" role="tab" aria-selected="true">Todos</button>
-              <button type="button" class="yt-chip" data-reel-filter="top" role="tab" aria-selected="false">O que funcionou</button>
-              <button type="button" class="yt-chip" data-reel-filter="contrast" role="tab" aria-selected="false">Contraste</button>
+              <h3>Publicidade médica na página principal</h3>
+              <p>Nome completo, número do CRM e RQE das especialidades divulgadas (como Nutrologia — RQE 2451) devem constar de forma clara na página principal do perfil e do canal.</p>
             </div>
           </div>
 
-          <div id="reel-bars" class="reel-bars" aria-live="polite"></div>
-
-          <div class="legend-row">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--yt-red)"></span>Ciência / Tema médico (12,5k–30,2k)</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--clinical-green)"></span>Histórias &amp; hábitos reais (11,4k–20,4k)</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--text-muted)"></span>Média / Mediana</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#404040"></span>Motivacional sem tema médico (242–567)</span>
+          <div class="cfm-row">
+            <span class="cfm-num">02</span>
+            <div>
+              <h3>Independência comercial em produtos</h3>
+              <p>A resolução proíbe o médico de atuar em publicidade de medicamento, insumo, equipamento ou alimento. Para um nutrólogo, isso significa <strong>não endossar suplementos nem marcas</strong>.</p>
+            </div>
           </div>
-        </div>
 
-        <aside class="anatomy-panel" aria-live="polite">
-          <div class="anatomy-kicker">Conversão · Reel → Episódio de YouTube</div>
-          <h3 class="anatomy-title" id="anatomy-title"></h3>
-          <div class="anatomy-metric tabular-nums" id="anatomy-metric"></div>
-          <div class="anatomy-steps" id="anatomy-steps"></div>
-          <div class="anatomy-note" id="anatomy-note"></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         03. ANÁLISE DE MERCADO: CANAIS DE REFERÊNCIA
-         ================================================================== -->
-    <section id="referencias" class="report-section" data-slide-title="03 · Canais de Referência">
-      <div class="section-head">
-        <div class="section-kicker">03 · Análise de Mercado</div>
-        <h2 class="section-title">8 canais de referência que unem medicina, ciência e alto retorno</h2>
-        <p class="section-lead">
-          Dados de inscritos levantados via <strong>vidIQ (out. e nov. de 2026)</strong>. Os canais selecionados combinam o perfil do Dr. Paulo (médico, ciência, longevidade) com modelos comprovados de crescimento por vídeo.
-        </p>
-      </div>
-
-      <div class="toolbar-row">
-        <div class="yt-chips" role="tablist" aria-label="Filtrar canais por mercado">
-          <button type="button" class="yt-chip is-active" data-region="all" role="tab" aria-selected="true">Todos (8)</button>
-          <button type="button" class="yt-chip" data-region="BR" role="tab" aria-selected="false">Brasil (2)</button>
-          <button type="button" class="yt-chip" data-region="ES" role="tab" aria-selected="false">Espanhol (2)</button>
-          <button type="button" class="yt-chip" data-region="EN" role="tab" aria-selected="false">Inglês / Ciência (4)</button>
-        </div>
-
-        <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:8px;">
-          Ordenar por
-          <select id="bench-sort" class="sort-select">
-            <option value="default">Ordem do estudo</option>
-            <option value="desc">Mais inscritos</option>
-            <option value="asc">Menos inscritos</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="table-card">
-        <table class="bench-table">
-          <thead>
-            <tr>
-              <th scope="col">Canal</th>
-              <th scope="col">Inscritos (vidIQ)</th>
-              <th scope="col">Por que olhar</th>
-            </tr>
-          </thead>
-          <tbody id="bench-tbody"></tbody>
-        </table>
-      </div>
-
-      <p class="methodology-note">
-        Nota metodológica: os views por vídeo citados são cálculo aproximado (views totais ÷ número de vídeos), servem para comparar e não são métrica oficial.
-      </p>
-
-      <h3 class="examples-heading">Vídeos para ver como exemplo</h3>
-      <div class="examples-grid">
-        <article class="example-card">
-          <div>
-            <div class="example-kicker">Entrevista longa + Short de divulgação</div>
-            <h4>Arthur Brooks · FoundMyFitness</h4>
-            <p>Referência de como um episódio científico profundo é divulgado por um Short cirúrgico que leva audiência qualificada ao vídeo longo.</p>
+          <div class="cfm-row">
+            <span class="cfm-num">03</span>
+            <div>
+              <h3>Consentimento e sigilo de pacientes</h3>
+              <p>Histórias de pacientes que humanizam o conteúdo exigem consentimento formal documentado e preservação rigorosa do sigilo clínico.</p>
+            </div>
           </div>
-          <div class="example-links">
-            <a href="https://www.youtube.com/watch?v=IVVVvbfRiDo" target="_blank" rel="noopener noreferrer">Episódio longo ↗</a>
-            <a href="https://www.youtube.com/shorts/mC0E_bDr3vw" target="_blank" rel="noopener noreferrer">Short de divulgação ↗</a>
-          </div>
-        </article>
 
-        <article class="example-card">
-          <div>
-            <div class="example-kicker">Entrevista longa · Modelo Fase 2</div>
-            <h4>Steven Kotler · Vida Potencial (ES)</h4>
-            <p>Modelo de conversas longas (~161 mil views por vídeo em 152 uploads), referência direta de formato para entrevistas na Fase 2.</p>
-          </div>
-          <div class="example-links">
-            <a href="https://www.youtube.com/@VidaPotencial/search?query=Steven%20Kotler" target="_blank" rel="noopener noreferrer">Ver entrevista ↗</a>
-            <a href="https://www.youtube.com/@VidaPotencial" target="_blank" rel="noopener noreferrer">Canal Vida Potencial ↗</a>
-          </div>
-        </article>
-
-        <article class="example-card">
-          <div>
-            <div class="example-kicker">Caso clínico · Evidência e fisiologia</div>
-            <h4>Caso Clínico · Barbell Medicine</h4>
-            <p>Evidência e fisiologia do exercício aplicadas a casos clínicos reais — o estilo mais próximo do PhD em Fisiologia do Dr. Paulo.</p>
-          </div>
-          <div class="example-links">
-            <a href="https://www.youtube.com/watch?v=y8in17vKiok" target="_blank" rel="noopener noreferrer">Assistir caso clínico ↗</a>
-            <a href="https://www.youtube.com/@BarbellMedicine" target="_blank" rel="noopener noreferrer">Canal Barbell Medicine ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         04. CENÁRIO DE MERCADO: O QUE MUDOU NO YOUTUBE EM 2026
-         ================================================================== -->
-    <section id="youtube-2026" class="report-section" data-slide-title="04 · YouTube em 2026">
-      <div class="section-head">
-        <div class="section-kicker">04 · Cenário de Plataforma</div>
-        <h2 class="section-title">O que mudou no YouTube em 2026 — e favorece um médico real</h2>
-        <p class="section-lead">
-          Cinco vetores estruturais moldam o crescimento de canais de saúde em 2026. Clique em cada ponto para analisar o dado e a implicação prática na proposta.
-        </p>
-      </div>
-
-      <div class="dossier-grid">
-        <div class="dossier-tabs" role="tablist" aria-label="Mudanças do YouTube em 2026">
-          <button type="button" class="dossier-tab is-active" data-yt="engines" role="tab" aria-selected="true">
-            <span class="dossier-num">01</span>
-            <span class="dossier-tab-title">Shorts e longos são motores separados</span>
-          </button>
-          <button type="button" class="dossier-tab" data-yt="madeon" role="tab" aria-selected="false">
-            <span class="dossier-num">02</span>
-            <span class="dossier-tab-title">Novidades do Made on YouTube (set. 2026)</span>
-          </button>
-          <button type="button" class="dossier-tab" data-yt="tvpodcast" role="tab" aria-selected="false">
-            <span class="dossier-num">03</span>
-            <span class="dossier-tab-title">Podcast e migração de consumo para a TV</span>
-          </button>
-          <button type="button" class="dossier-tab" data-yt="trust" role="tab" aria-selected="false">
-            <span class="dossier-num">04</span>
-            <span class="dossier-tab-title">Confiança em saúde &amp; vantagem do CRM real</span>
-          </button>
-          <button type="button" class="dossier-tab" data-yt="monetization" role="tab" aria-selected="false">
-            <span class="dossier-num">05</span>
-            <span class="dossier-tab-title">Monetização mais exigente em canais novos</span>
-          </button>
-        </div>
-
-        <article class="dossier-detail" id="yt-dossier-detail" aria-live="polite"></article>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         05. PROPOSTA ESTRATÉGICA, PILARES & ROTINA
-         ================================================================== -->
-    <section id="proposta" class="report-section" data-slide-title="05 · Proposta &amp; Pilares">
-      <div class="section-head">
-        <div class="section-kicker">05 · Proposta Estratégica</div>
-        <h2 class="section-title">Posicionamento, 5 pilares editoriais e rotina inicial</h2>
-        <p class="section-lead">
-          Uma arquitetura de conteúdo ancorada diretamente no que já gerou alto desempenho no Instagram do Dr. Paulo, estruturada em duas fases sustentáveis.
-        </p>
-      </div>
-
-      <div class="positioning-card">
-        <img src="./assets/dr-paulo-jaleco.jpg" alt="Dr. Paulo Guimarães em jaleco médico" class="positioning-doctor-img" />
-        <div class="positioning-scrim" aria-hidden="true"></div>
-        <div class="positioning-content">
-          <span class="positioning-kicker">Posicionamento sugerido</span>
-          <blockquote class="positioning-quote">
-            “O médico que operou, fez PhD em fisiologia e agora trata obesidade com ciência.”
-          </blockquote>
-        </div>
-      </div>
-
-      <div class="pillars-grid" id="pillars-grid" role="tablist" aria-label="Pilares da proposta"></div>
-      <div class="pillar-detail-bar" id="pillar-detail-bar" aria-live="polite"></div>
-
-      <div class="panel-box">
-        <div class="panel-top">
-          <div>
-            <h3 class="panel-title">Rotina inicial &amp; projeção de acervo em 12 meses</h3>
-            <p class="panel-sub">Compare o ritmo semanal recomendado com a alternativa quinzenal.</p>
-          </div>
-          <div class="yt-chips" role="tablist" aria-label="Escolher cadência">
-            <button type="button" class="yt-chip is-active" data-cadence="weekly" role="tab" aria-selected="true">Semanal (Recomendado)</button>
-            <button type="button" class="yt-chip" data-cadence="biweekly" role="tab" aria-selected="false">Quinzenal (Alternativa)</button>
-          </div>
-        </div>
-
-        <div class="cadence-grid">
-          <div class="flow-4" id="cadence-flow"></div>
-          <div>
-            <div class="proj-3" id="cadence-proj"></div>
-            <p id="cadence-note" style="margin:14px 0 0;font-size:0.82rem;color:var(--text-secondary);"></p>
+          <div class="cfm-row">
+            <span class="cfm-num">04</span>
+            <div>
+              <h3>Zero promessa de resultado</h3>
+              <p>Evitar garantias de resultado ou prazos fechados de emagrecimento — tanto nos títulos quanto nas miniaturas submetidas aos testes A/B no YouTube Studio.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================================================================
-         06. CUIDADOS & CONFORMIDADE CFM
+         ATO 07 — TOMADA DE DECISÃO DO DR. PAULO
          ================================================================== -->
-    <section id="cfm" class="report-section" data-slide-title="06 · Cuidados &amp; CFM">
-      <div class="section-head">
-        <div class="section-kicker">06 · Cuidados &amp; Regulação</div>
-        <h2 class="section-title">Conformidade médica sob a Resolução CFM 2.336/2023</h2>
-        <p class="section-lead">
-          Em vigor desde março de 2024, a resolução define limites objetivos para publicidade médica no YouTube e no Instagram. Seguir estes 4 cuidados protege o CRM e fortalece a autoridade clínica.
-        </p>
-      </div>
-
-      <div class="cfm-layout">
-        <div class="cfm-4">
-          <article class="cfm-card">
-            <span>01 · Identificação</span>
-            <h3>Publicidade médica</h3>
-            <p>As informações exigidas pela Resolução CFM 2.336/2023 (nome, CRM e RQE) devem aparecer claramente na página principal do perfil e do canal.</p>
-          </article>
-          <article class="cfm-card">
-            <span>02 · Independência</span>
-            <h3>Produtos e suplementos</h3>
-            <p>A resolução proíbe o médico de atuar em publicidade de medicamento, insumo, equipamento ou alimento. Para um nutrólogo, isso significa <strong>não endossar suplementos nem marcas</strong>.</p>
-          </article>
-          <article class="cfm-card">
-            <span>03 · Privacidade</span>
-            <h3>Pacientes</h3>
-            <p>Histórias de pacientes exigem consentimento formal e preservação rigorosa do sigilo clínico.</p>
-          </article>
-          <article class="cfm-card">
-            <span>04 · Títulos &amp; Miniaturas</span>
-            <h3>Promessas</h3>
-            <p>Evitar garantia de resultado, tanto nos títulos quanto nas miniaturas testadas no A/B do Studio.</p>
-          </article>
+    <section id="decisao" class="editorial-band editorial-band--white" data-nav-theme="light">
+      <div class="container">
+        <div class="band-header" data-reveal>
+          <div class="band-index">06 · Para Sua Decisão</div>
+          <h2 class="band-title">O que precisa ser definido para <em>colocar o canal no ar</em>.</h2>
+          <p class="band-lead">
+            Compare abaixo os dois ritmos possíveis de entrada para avaliar o encaixe na sua rotina médica e veja os seis pontos objetivos que destravam o lançamento.
+          </p>
         </div>
 
-        <aside class="panel-box" aria-label="Checklist pré-publicação CFM">
-          <h3 class="panel-title" style="margin-bottom:4px;">Checklist pré-publicação</h3>
-          <p class="panel-sub" style="margin-bottom:14px;">Verificação rápida antes de publicar cada episódio ou Short.</p>
-          <div style="display:grid;gap:8px;">
-            <label class="check-row"><input type="checkbox" class="cfm-chk" id="cfm-1" /><span>CRM e RQE 2451 visíveis na página principal do canal e descrição.</span></label>
-            <label class="check-row"><input type="checkbox" class="cfm-chk" id="cfm-2" /><span>Nenhum endosso a suplementos, alimentos, medicamentos ou marcas.</span></label>
-            <label class="check-row"><input type="checkbox" class="cfm-chk" id="cfm-3" /><span>Consentimento documentado e sigilo preservado em histórias de pacientes.</span></label>
-            <label class="check-row"><input type="checkbox" class="cfm-chk" id="cfm-4" /><span>Título e miniatura sem promessa ou garantia de resultado.</span></label>
+        <div class="decision-split">
+          <div data-reveal="left">
+            <div class="cadence-toggle-wrap" role="tablist" aria-label="Simular ritmo de publicação">
+              <button type="button" class="cad-btn is-active" data-cadence="weekly" role="tab" aria-selected="true">Ritmo Semanal (Recomendado)</button>
+              <button type="button" class="cad-btn" data-cadence="biweekly" role="tab" aria-selected="false">Ritmo Quinzenal</button>
+            </div>
+
+            <div class="cadence-big-nums" id="cadence-nums">
+              <!-- Populated by app.js -->
+            </div>
+
+            <ul class="cadence-detail-list" id="cadence-details">
+              <!-- Populated by app.js -->
+            </ul>
+
+            <p id="cadence-verdict" style="margin:0;font-size:0.86rem;color:var(--ink-muted);"></p>
           </div>
-          <div class="cfm-status" id="cfm-status" aria-live="polite">
-            <span id="cfm-txt">0 de 4 itens verificados</span>
-            <span id="cfm-badge">Em revisão</span>
+
+          <div data-reveal="right">
+            <div class="roadmap-list">
+              <div class="roadmap-item">
+                <span class="roadmap-idx">01</span>
+                <div>
+                  <strong>Confirmar o posicionamento e o nome do canal</strong>
+                  <span>Alinhar a identidade em torno da combinação Cirurgia + PhD em Fisiologia + Nutrologia.</span>
+                </div>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-idx">02</span>
+                <div>
+                  <strong>Escolher o ritmo de entrada</strong>
+                  <span>1 vídeo longo por semana (recomendado) ou quinzenal, conforme a agenda clínica.</span>
+                </div>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-idx">03</span>
+                <div>
+                  <strong>Definir quem edita e cuida de miniaturas e títulos</strong>
+                  <span>Estruturar o fluxo enxuto para o Dr. Paulo focar na gravação e validação médica.</span>
+                </div>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-idx">04</span>
+                <div>
+                  <strong>Listar os 10 primeiros temas</strong>
+                  <span>Partindo diretamente dos Reels de maior alcance (obesidade e câncer de mama, adesão, estresse, bariátrica).</span>
+                </div>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-idx">05</span>
+                <div>
+                  <strong>Candidatar o canal ao programa de Fontes de Saúde</strong>
+                  <span>Garantir o selo oficial de médico licenciado no YouTube Brasil desde o início.</span>
+                </div>
+              </div>
+              <div class="roadmap-item">
+                <span class="roadmap-idx">06</span>
+                <div>
+                  <strong>Validar o benchmark detalhado dos 3 canais brasileiros</strong>
+                  <span>Mapear os vídeos de melhor desempenho no Brasil antes de gravar o primeiro lote.</span>
+                </div>
+              </div>
+            </div>
           </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         07. DECISÕES E PRÓXIMOS PASSOS
-         ================================================================== -->
-    <section id="decisoes" class="report-section" data-slide-title="07 · Decisões &amp; Próximos Passos">
-      <div class="section-head">
-        <div class="section-kicker">07 · Próximos Passos</div>
-        <h2 class="section-title">Decisões para alinhamento na reunião</h2>
-        <p class="section-lead">
-          Marque cada definição acordada e adicione anotações rápidas. O progresso fica salvo automaticamente neste navegador e pode ser copiado em texto ao final da reunião.
-        </p>
-      </div>
-
-      <div class="decisions-bar">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <span id="dec-count" class="tabular-nums" style="font-family:var(--font-mono);font-size:0.82rem;font-weight:700;">0 de 6 decisões alinhadas</span>
-          <div class="dec-progress-track"><div class="dec-progress-fill" id="dec-fill"></div></div>
-        </div>
-        <div class="header-actions">
-          <span class="copy-feedback" id="copy-feedback" role="status">Resumo copiado!</span>
-          <button type="button" id="btn-copy-decisions" class="pill-btn pill-btn-primary">Copiar resumo das decisões</button>
-          <button type="button" id="btn-reset-decisions" class="pill-btn pill-btn-secondary">Limpar</button>
         </div>
       </div>
-
-      <div class="decisions-grid" id="decisions-grid"></div>
     </section>
   </main>
 
-  <footer class="report-footer">
-    <div><strong>Fontes:</strong> Dados de canais: vidIQ, out. e nov. de 2026. Dados do Instagram: perfil público <code>@drpaulosfguimaraes</code> em 02/12/2026.</div>
-    <div style="display:flex;gap:16px;">
-      <a href="https://www.instagram.com/drpaulosfguimaraes/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-      <a href="https://drpaulosfguimaraes.com.br/" target="_blank" rel="noopener noreferrer">Site oficial ↗</a>
-      <a href="#resumo">Topo ↑</a>
+  <footer class="closing-footer">
+    <div class="container footer-grid">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <img src="./assets/logo-branca.png" alt="Dr. Paulo S. F. Guimarães" class="footer-logo" />
+        <span>
+          Fontes: vidIQ (out. e nov. de 2026) · YouTube Brandcast Brasil &amp; Kantar IBOPE Media · Perfil público <code>@drpaulosfguimaraes</code> em 02/12/2026.
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/drpaulosfguimaraes/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://drpaulosfguimaraes.com.br/" target="_blank" rel="noopener noreferrer">Site oficial ↗</a>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
-
-  <!-- Presentation Mode Controls -->
-  <div class="deck-controls" id="deck-controls" role="region" aria-label="Controles da apresentação">
-    <button type="button" class="deck-btn" id="deck-prev">← Anterior</button>
-    <div class="deck-dots" id="deck-dots" aria-label="Selecionar slide"></div>
-    <span class="deck-counter tabular-nums" id="deck-counter">01 / 07 · Resumo</span>
-    <button type="button" class="deck-btn" id="deck-next">Próximo →</button>
-    <button type="button" class="deck-btn" id="deck-exit">Sair</button>
-  </div>
 
   <script src="./app.js"></script>
 </body>
