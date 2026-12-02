@@ -1,31 +1,37 @@
-# Estudo de Caso — Dr. Paulo Guimarães no YouTube (2026)
+# Dr. Paulo Guimarães — Apresentação em Identidade Visual de Canal YouTube (2026)
 
-Página web interativa e apresentação visual do estudo de caso estratégico para o lançamento do canal de YouTube do **Dr. Paulo S. F. Guimarães** ([@drpaulosfguimaraes](https://www.instagram.com/drpaulosfguimaraes/)).
+Site interativo de apresentação desenhado como um **protótipo real do canal do YouTube** do **Dr. Paulo S. F. Guimarães** ([@drpaulosfguimaraes](https://www.instagram.com/drpaulosfguimaraes/)), utilizando suas fotos e logotipos oficiais públicos ([drpaulosfguimaraes.com.br](https://drpaulosfguimaraes.com.br/)).
 
-## O que está incluído
+## Recursos da apresentação
 
-- **Modo Leitura Editorial + Modo Apresentação (`P`)**: navegue em rolagem contínua ou apresente em reunião slide a slide com as setas `←` / `→` e `Esc`.
-- **Diagnóstico Interativo do Instagram**: gráfico dos 25 Reels analisados conectado a um tradutor **Reel → Episódio de YouTube** (estudo, pergunta forte e explicação clínica).
-- **Explorador de Canais de Referência**: tabela filtrável por mercado (`BR`, `ES`, `EN`) e ordenável por inscritos (vidIQ, out./nov. 2026), com links verificados para os canais e vídeos de exemplo.
-- **Dossiê YouTube 2026**: 5 pontos-chave sobre motores separados de Shorts/Longos, Made on YouTube (set. 2026), consumo em TV/podcast, vantagem de confiança do CRM real e novas regras de monetização.
-- **Proposta Estratégica & Simulador de Cadência**: posicionamento, 5 pilares editoriais e comparativo de acervo em 12 meses (**Semanal** vs. **Quinzenal**).
-- **Conformidade CFM (Resolução 2.336/2023)**: diretrizes médicas e checklist pré-publicação interativo.
-- **Painel de Decisões & Próximos Passos**: marcação de decisões e anotações salvas em `localStorage`, com exportação em um clique para copiar a ata da reunião e folha de estilos para impressão/PDF.
+- **Identidade de Canal YouTube (Claro e Escuro `#0F0F0F`)**: topbar com busca funcional (`/`), barra lateral retrátil, arte do canal com logotipo oficial branco e foto real em jaleco, avatar circular oficial, selo verificado, barra **Fonte de Saúde · Médico licenciado no Brasil** e botão interativo **Inscrever-se**.
+- **7 Abas Nativas + Modo Apresentação (`P`)**: `Início`, `Vídeos`, `Shorts`, `Playlists`, `Referências`, `ID Visual, 2026 & CFM` e `Decisões`, navegáveis por clique ou setas `←` / `→`.
+- **Simulador de Teste A/B (YouTube Studio 2026)**: clique em qualquer episódio ou Short para abrir o modal de prévia, alternar entre **Versão A** e **Versão B** de título/miniatura e inspecionar a estrutura do roteiro (`Estudo → Pergunta Forte → Explicação Clínica`) com selo CFM.
+- **Shorts em Temporadas (`9:16`)**: prateleira vertical demonstrando a organização em temporadas/episódios (*Made on YouTube set. 2026*) e a faixa recomendada pela AIR (`25% a 40%` de Shorts).
+- **Diagnóstico do Instagram**: gráfico interativo dos 25 Reels analisados (11k–30,2k vs. 242–567 views) com tradutor direto para episódios longos.
+- **Playlists & Simulador de Cadência**: os 5 pilares editoriais + comparativo de acervo em 12 meses (**Semanal** vs. **Quinzenal**).
+- **Benchmark vidIQ (out./nov. 2026)**: 8 canais filtráveis (`BR`, `ES`, `EN`), ordenáveis por inscritos, com links verificados e os 3 vídeos de exemplo.
+- **ID Visual, YouTube 2026, CFM 2.336/2023 & Decisões**: manual visual com logotipo oficial, checklist pré-publicação CFM e ata interativa de decisões com salvamento em `localStorage`, exportação para área de transferência e suporte a PDF (`window.print()`).
 
 ## Estrutura
 
 ```text
 .
-├── index.html          # Estrutura semântica e capítulos do estudo de caso
-├── styles.css          # Sistema visual editorial responsivo + modo apresentação + print
-├── app.js              # Interatividade, filtros, simulador e persistência local
+├── index.html
+├── styles.css
+├── app.js
 └── assets/
-    └── hero-studio.jpg # Visual editorial da capa
+    ├── dr-paulo-avatar.jpg       # Foto oficial do Dr. Paulo (avatar do canal)
+    ├── dr-paulo-jaleco.jpg       # Foto oficial em jaleco médico (banner e Shorts)
+    ├── dr-paulo-thumb-jaleco.jpg # Recorte 16:9 oficial em jaleco (trailer e episódios)
+    ├── dr-paulo-thumb-mesa.jpg   # Recorte 16:9 oficial no consultório
+    ├── dr-paulo-consultorio.jpg  # Retrato vertical oficial no consultório (Shorts)
+    ├── logo-branca.png           # Logotipo oficial branco
+    ├── logo-marrom.png           # Logotipo oficial marrom
+    └── thumb-*.jpg / hero-studio.jpg
 ```
 
-## Como abrir ou publicar
+## Publicação
 
-O projeto usa apenas HTML, CSS e JavaScript puros (sem etapa de build):
-
-- **Localmente**: abra `index.html` ou rode `python3 -m http.server 8000` na raiz do repositório.
+Sem dependências ou etapa de build:
 - **GitHub Pages**: em *Settings → Pages*, selecione a branch `main` e a pasta `/ (root)`.
